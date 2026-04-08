@@ -19,7 +19,8 @@ The in-app changelog always reflects the version you have installed.
 
 | Version | Highlights |
 |---------|------------|
-| **v0.43 Beta** | Club Log real-time upload integration; ARRL LoTW TQSL CLI upload; rotator polling improvements and azimuth display fixes |
+| **v0.44 Beta** | TCI band change QSY from QSO panel; digital spots (FT8/FT4/JS8/DATA/VarAC) → DIGU on Thetis; WinKeyer CW keyer; flrig bidirectional band/mode control; flrig Digital/RTTY Mode Name fields; ITU Region selector; WARC bands; TCI enable/disable toggle; Debug & Diagnostics |
+| **v0.43 Beta** | Club Log real-time upload; ARRL LoTW TQSL CLI upload; OmniRig v1 COM rig control; eQSL.cc upload; rotator polling improvements |
 | **v0.42 Beta** | ARRL LoTW upload via TQSL CLI (`-x` flag, no GUI required); Station Location name configuration |
 | **v0.41 Beta** | Major layout redesign — dual control columns, larger fonts throughout, Snap button repositioned on CW page, general UI polish |
 | **v0.40 Beta** | CW waterfall layout improvements; AFC and tone controls refinement; waterfall performance optimizations |
