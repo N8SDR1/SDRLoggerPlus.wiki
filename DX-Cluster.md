@@ -57,9 +57,11 @@ Incoming DX spots are displayed in the cluster panel with the following informat
 ### Clicking a Spot
 
 Clicking any spot in the cluster list automatically:
-1. **Pre-fills the logging form** with the spotted callsign and frequency.
-2. **Tunes your radio** to the spotted frequency (via TCI or HamLib, if connected).
+1. **Pre-fills the logging form** with the spotted callsign, frequency, and mode.
+2. **Tunes your radio** to the spotted frequency and mode (via TCI → flrig → HamLib → OmniRig, whichever is active).
 3. Triggers a **QRZ/HamQTH lookup** for the spotted callsign.
+
+For TCI/Thetis users, digital modes are automatically translated to the correct Thetis modulation: FT8, FT4, JS8, DATA, WSPR, VarAC, PSK31, and DIGI all map to **DIGU** (Digital Upper); RTTY-R maps to **DIGL**. USB, LSB, CW, AM, and FM pass through unchanged.
 
 This makes chasing a spot a single click away — click, listen, work 'em, save.
 
@@ -111,3 +113,4 @@ The band condition heatmap provides a visual overview of which amateur bands are
 - **Check SFI before operating** — If SFI is below 70 and K-Index is above 3, don't expect 10m to be open. Head to 40m or 80m instead.
 - **Solar flux peaks around solar maximum** — We're in Solar Cycle 25, which peaked around 2025. Enjoy the conditions while they last!
 - **Use the comment field** — Spotters often note the mode (`FT8`, `CW`, `SSB`) and signal quality (`599`, `loud`). Read the comments before calling.
+
