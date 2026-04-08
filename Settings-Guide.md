@@ -14,6 +14,21 @@ Your station identification — these fields auto-fill into every logged QSO so 
 |-------|-------------|
 | **Callsign** | Your amateur radio callsign (e.g. `N8SDR`). Used in all log entries, CW macros, and uploads. |
 | **Name** | Your operator name (e.g. `Mike`). Used in CW macros (`{MYNAME}`) and display. |
+| **ITU Region** | Your ITU region: **1** (Europe/Africa/Middle East), **2** (Americas), or **3** (Asia/Pacific). Default is Region 2. |
+
+### ITU Region
+
+The ITU Region setting drives the out-of-band VFO warning system. When your VFO moves outside the amateur radio allocation for your region and band, SDRLogger+ displays a brief toast notification. This helps catch accidental QSYs into non-amateur spectrum.
+
+| Region | Coverage |
+|--------|----------|
+| **1** | Europe, Africa, Middle East, former Soviet states |
+| **2** | North America, South America, Caribbean (default) |
+| **3** | Asia, Pacific, Australasia |
+
+> **Note:** The warning is informational only — SDRLogger+ will not prevent you from logging or operating. It is simply a heads-up if the VFO is outside the typical amateur allocation for your region.
+
+> **Tip:** SDRLogger+ includes full support for the WARC bands (60m, 30m, 17m, 12m) in the band selector. WARC band allocations vary by ITU region and national authority — the ITU Region setting ensures out-of-band warnings are evaluated against the correct regional edges.
 
 ---
 
@@ -23,13 +38,59 @@ Connects SDRLogger+ to your SDR software via the TCI (Transceiver Control Interf
 
 | Field | Default | Description |
 |-------|---------|-------------|
+| **Enable TCI** | On | Check to activate TCI polling. Uncheck to disable TCI entirely — the TCI LIVE badge will be hidden when disabled. |
 | **Host** | `127.0.0.1` | IP address of the TCI server. Use `127.0.0.1` if Thetis runs on the same machine. |
 | **Port** | `50001` | TCI port as configured in Thetis. |
 
-- The **TCI LIVE** badge in the header turns **green** when connected and **red** when disconnected.
+- The **TCI LIVE** badge in the header turns **green** when connected, **red** when disconnected, and is **hidden** when TCI is disabled.
 - After changing host/port, click **Save Settings** to trigger a reconnect — no restart needed.
 
 > **Tip:** In Thetis, verify TCI is enabled under *Setup → General → TCI*. The default TCI port in Thetis is 50001.
+
+---
+
+## flrig
+
+flrig is an open-source rig control daemon that supports a wide range of transceivers via XML-RPC. SDRLogger+ can use flrig for frequency and mode follow, DX spot tuning, and band/mode control — with bidirectional updates.
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| **Enable flrig** | Off | Check to activate flrig polling and control. |
+| **Host** | `127.0.0.1` | IP address where flrig is running. |
+| **Port** | `12345` | flrig XML-RPC port (default in flrig is 12345). |
+| **Digital Mode Name** | *(blank)* | The mode name flrig sends to the radio for FT8/FT4/JS8/WSPR/PSK31 spots. See below. |
+| **RTTY Mode Name** | *(blank)* | The mode name flrig sends to the radio for RTTY spots. See below. |
+
+### Bidirectional Control
+
+When flrig is enabled, the **Band** and **Mode** selectors in the SDRLogger+ logging form push changes to your radio:
+
+- Selecting a **band** QSYs the VFO to the band centre frequency via flrig.
+- Selecting a **mode** sends the corresponding mode change to the radio via flrig.
+
+This is in addition to the existing behavior where SDRLogger+ reads the current frequency and mode from flrig.
+
+### Digital Mode Name
+
+When SDRLogger+ tunes a DX cluster spot for a digital mode (FT8, FT4, JS8, WSPR, PSK31), it sends the configured **Digital Mode Name** to the radio via flrig. This tells the radio to switch to the correct digital mode automatically.
+
+| Radio | Setting |
+|-------|---------|
+| Icom (IC-9100, IC-7300, IC-7610, etc.) | `USB-D` |
+| Kenwood, Yaesu | `DATA-U` |
+
+Leave blank if your radio does not have a separate data/digital mode, or if you prefer to set the mode manually.
+
+### RTTY Mode Name
+
+Controls the mode name sent to the radio when tuning RTTY spots.
+
+- **Leave blank** to send native `RTTY` (hardware FSK). This is correct for most rigs with built-in RTTY keying.
+- Set to `USB-D` (or your radio's equivalent) if you are using software AFSK via fldigi or a similar application.
+
+> **Note:** The Digital Mode Name override applies **only** to audio-passthrough digital modes (FT8, FT4, JS8, WSPR, PSK31). RTTY always uses the RTTY Mode Name field and is never overridden by the Digital Mode Name setting.
+
+> **Note:** flrig does not support CW keying. The `send_morse` XML-RPC method does not exist in flrig. If you need to send CW without TCI, use the WinKeyer interface (see below).
 
 ---
 
@@ -49,6 +110,49 @@ An alternative (or supplement) to TCI for radio control, using the HamLib rigctl
   ```
   rigctld -m <model_number> -r <device_port>
   ```
+
+---
+
+## OmniRig
+
+OmniRig is a Windows COM-based rig control server. SDRLogger+ supports OmniRig v1 for frequency and mode follow on rigs that OmniRig supports.
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| **Enable OmniRig** | Off | Check to activate OmniRig polling. |
+| **Rig Number** | `1` | OmniRig rig index (1 or 2, matching your OmniRig configuration). |
+
+> **Note:** OmniRig must be installed and configured separately. Configure your rig in the OmniRig application before enabling it here.
+
+---
+
+## WinKeyer
+
+WinKeyer provides hardware CW keying via the K1EL WinKeyer protocol (WKmini, WK2, WK3, WKUSB). When configured, SDRLogger+ sends CW directly to the keyer over a serial COM port, bypassing the need for TCI or HamLib keying.
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| **Enable WinKeyer** | Off | Check to activate WinKeyer CW keying. |
+| **COM Port** | *(auto-scan)* | Select the COM port your WinKeyer is connected to. The dropdown is populated by scanning available serial ports on your system. |
+
+### Test Button
+
+Click **Test** to open a connection to the WinKeyer and query its firmware version. The firmware version string is displayed next to the button. A successful response confirms the COM port and keyer are working correctly.
+
+### Keying Priority
+
+SDRLogger+ uses the following priority order when sending CW:
+
+1. **TCI** — keying via Thetis TCI `cw_msg_send` command (requires TCI connection)
+2. **WinKeyer** — hardware keying via K1EL WinKeyer serial protocol
+3. **HamLib** — keying via rigctld `\send_morse` command
+4. **OmniRig** — (limited CW support depending on rig)
+
+The first available and enabled method in this order is used automatically.
+
+> **Tip:** WinKeyer is the recommended CW keying method when TCI is not available. It provides reliable hardware timing independent of software latency, and works with any radio that has a key input jack.
+
+> **Note:** flrig does **not** support CW keying. If you are using flrig as your rig control interface, configure WinKeyer for CW.
 
 ---
 
@@ -184,3 +288,29 @@ Controls how the SDRLogger+ web interface is served.
 | **Backup Path** | The folder where ADIF exports are saved by default when using the Export function. |
 
 Set this to a convenient folder such as `C:\Users\YourName\Documents\HamLogs` or a network share.
+
+---
+
+## Debug & Diagnostics
+
+Provides tools for troubleshooting and reporting issues.
+
+| Control | Description |
+|---------|-------------|
+| **Download Debug Report** | Generates and downloads a plain-text `.txt` file containing current rig status, sanitized settings (passwords are redacted), and the last 200 entries from the internal diagnostic log. |
+
+### What the Debug Report Contains
+
+- Current TCI, flrig, HamLib, OmniRig, and WinKeyer connection status
+- Sanitized copy of your settings (all passwords and API keys are replaced with `***`)
+- Last 200 entries from the in-memory rolling log, including:
+  - Rig control operations (frequency polls, mode changes, spot tunes)
+  - Connection errors and reconnect attempts
+  - JavaScript errors captured from the browser UI
+
+### When to Use It
+
+- Before reporting a bug on GitHub or Discord, download a debug report and attach it to your issue.
+- When diagnosing intermittent rig control problems, reproduce the issue then immediately download the report — the rolling log captures the relevant events.
+
+> **Note:** The debug log is held in memory only and is cleared when SDRLogger+ restarts. If you experience an issue, download the report before restarting the application.
