@@ -75,6 +75,109 @@ TCI may have silently disconnected (this can happen if Thetis is restarted while
 
 ---
 
+## WinKeyer
+
+### WinKeyer not found in COM port dropdown
+
+The COM port dropdown is populated by scanning available serial ports at the time the Settings page is opened.
+
+**Fix:**
+1. Ensure the WinKeyer is plugged in and powered before opening SDRLogger+ Settings.
+2. Check **Device Manager** — the keyer should appear under "Ports (COM & LPT)". Note the COM number.
+3. If no COM port appears, the driver may not be installed. Download the CP210x or FTDI driver appropriate for your WinKeyer model from the K1EL website.
+4. Close and reopen Settings in SDRLogger+ to re-scan COM ports.
+
+---
+
+### WinKeyer Test button shows no response
+
+The Test button opens the COM port and queries the WinKeyer firmware version. If it fails or shows no response:
+
+**Checklist:**
+- [ ] Is the correct COM port selected in Settings?
+- [ ] Is another application (another logger, a terminal program, or a previous SDRLogger+ instance) holding the COM port open? Only one application can use a COM port at a time.
+- [ ] Try a different USB cable — some USB cables are charge-only and lack data lines.
+- [ ] Try a different USB port on your PC.
+- [ ] Check that the WinKeyer power LED is lit.
+- [ ] If using a WKmini via USB, confirm the correct baud rate. WinKeyer devices typically enumerate at a fixed baud rate — SDRLogger+ uses the standard K1EL protocol rate automatically, but a driver issue can cause mismatches.
+
+---
+
+### WinKeyer connects but CW is not being sent
+
+If the Test button succeeds but no CW is heard from the radio:
+
+**Checklist:**
+- [ ] Is the WinKeyer key output connected to your radio's KEY jack (not the PTT or MIC jack)?
+- [ ] Is the radio in CW mode? In SSB mode, the keyer input is typically inactive.
+- [ ] Check the SDRLogger+ CW page — is **Enable WinKeyer** checked in Settings?
+- [ ] Verify the keying priority: if TCI is connected and enabled, TCI will be used instead of WinKeyer. Disable TCI in Settings to force WinKeyer, or disconnect Thetis.
+
+---
+
+## flrig
+
+### flrig CW "unknown method" error
+
+If you attempt to send CW via the CW page and see an error about an unknown method or "no CW support":
+
+**This is expected behavior.** flrig does not implement the `send_morse` XML-RPC method. CW keying via flrig is not possible. The error message in SDRLogger+ v0.44 and later clearly states this.
+
+**Solution:** Use one of the supported CW keying methods:
+- **TCI** — requires Thetis to be running and TCI connected
+- **WinKeyer** — K1EL hardware keyer connected to a COM port (see WinKeyer section above)
+- **HamLib** — `rigctld` running with a rig that supports `\send_morse`
+
+---
+
+### FT8 / FT4 spots not switching radio to digital mode
+
+When you click an FT8 or FT4 DX cluster spot and the radio tunes to the correct frequency but stays in USB rather than switching to USB-D (or DATA-U):
+
+**Fix:** Set the **Digital Mode Name** field in **Settings → flrig**.
+
+- For Icom radios (IC-9100, IC-7300, IC-7610, etc.): enter `USB-D`
+- For Kenwood or Yaesu radios: enter `DATA-U`
+
+After saving, clicking a digital mode spot will send both the frequency and the correct mode name to the radio via flrig.
+
+> **Note:** Leave the field blank only if your radio does not have a separate digital/data mode position. In that case, SDRLogger+ will not attempt to switch modes when tuning digital spots.
+
+---
+
+### RTTY spots switching radio to digital mode instead of RTTY
+
+If RTTY cluster spots are incorrectly triggering the USB-D / DATA-U override instead of selecting native RTTY mode:
+
+This was a bug fixed in **v0.44**. Update to v0.44 or later. In v0.44 and newer, the Digital Mode Name override applies **only** to audio-passthrough digital modes (FT8, FT4, JS8, WSPR, PSK31). RTTY spots always use the RTTY Mode Name field and are never overridden by the Digital Mode Name setting.
+
+If you need RTTY via software AFSK (fldigi), set the **RTTY Mode Name** field in **Settings → flrig** to your radio's data mode name (e.g., `USB-D`). Leave it blank for native hardware FSK RTTY.
+
+---
+
+## Band / Frequency
+
+### Band not auto-selecting for 17m or 30m
+
+If the band dropdown does not auto-populate when operating on 17m (18 MHz) or 30m (10 MHz):
+
+This was a bug fixed in **v0.44**. The IC-9100 and some other radios park the VFO at positions outside the standard ITU band edges (e.g., 10.0 MHz for 30m, 18.0676 MHz for 17m). In v0.44 the detection window for WARC bands was widened to cover these parking positions.
+
+**Fix:** Update to SDRLogger+ v0.44 or later. No configuration change is needed.
+
+---
+
+### Out-of-band VFO warning toast appearing unexpectedly
+
+SDRLogger+ displays a brief toast notification when the VFO moves outside the ITU amateur allocation for your configured region. If you are seeing this notification unexpectedly:
+
+**Checklist:**
+- [ ] Is your **ITU Region** set correctly in **Settings → My Station**? Region 2 (Americas) is the default. European operators should select Region 1.
+- [ ] Are you operating on a WARC band (60m, 30m, 17m, 12m)? These bands have different allocations per region and per country. The warning uses the ITU-wide allocation, which may differ slightly from national allocations.
+- [ ] The warning is informational only — logging and operation continue normally.
+
+---
+
 ## QSO Uploads
 
 ### QRZ upload fails
@@ -174,6 +277,18 @@ If both your digital app AND you are manually logging the same QSO:
 
 ---
 
+## Rotator
+
+### WinError 10054 in the console / log
+
+If you see `WinError 10054` or "connection was forcibly closed by remote host" messages related to the rotator poller, this is a harmless Windows behavior that occurs when PstRotator is not running.
+
+When PstRotator is not running, Windows returns an ICMP "port unreachable" response to the UDP query. Python translates this into a `WinError 10054` exception.
+
+**As of v0.44, this error is silently ignored** — it will no longer appear in the console or spam the diagnostic log. If you are on an earlier version, the messages are harmless and logging is unaffected; update to v0.44 to suppress them.
+
+---
+
 ## General
 
 ### App won't start / port already in use
@@ -213,3 +328,16 @@ SDRLogger+ creates `hamlog.db` automatically in `%APPDATA%\SDRLoggerPlus\` on fi
 - If the file exists but appears empty, it may be a fresh database (expected on first run) or the UI may need a hard refresh (**Ctrl + Shift + R**).
 
 > **Note:** Your POTA activation log is stored in a **separate database file** from your general log. Make sure you're in the correct logging mode.
+
+---
+
+### Collecting a debug report for a bug report
+
+If you are reporting a bug and need to capture diagnostic information:
+
+1. Reproduce the issue (or note the approximate time it occurred).
+2. Go to **Settings → Debug & Diagnostics**.
+3. Click **Download Debug Report**.
+4. Attach the downloaded `.txt` file to your GitHub issue or Discord message.
+
+The report includes rig status, sanitized settings (passwords redacted), and the last 200 entries from the internal diagnostic log. Download it **before restarting** SDRLogger+ — the log is in-memory only and is cleared on restart.
