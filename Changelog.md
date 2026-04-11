@@ -19,8 +19,13 @@ The in-app changelog always reflects the version you have installed.
 
 | Version | Highlights |
 |---------|------------|
+| **v0.50 Beta** | RBN Band-Opening Alerts (6m/2m/70cm/10m with distance-based detection via skimmer grids, voice announce, per-band cooldown); Update notification (checks GitHub on startup, clickable banner badge); QSO Log search adds Remarks & Contest/Event; QSO Log Prev/Next pagination with dynamic page sizing; Panel vertical resize for QSO Log, DX Cluster, Distance Map; DX Cluster scrolling; 70cm band mapping |
+| **v0.49 Beta** | Installer fixed (launcher.py entry point restored); CW decoder: DSP Filter + Noise Blanker toggles for conventional rigs, Farnsworth spacing support, AFC multi-signal rejection, QSB/fading recovery; Club Log credential test switched to getlotwstate.php |
+| **v0.47 Beta** | K1EL WinKeyer hardware CW keyer — full implementation with settings UI, auto-detect COM ports, amber badge, PINCFG/Mode Register/PTT/WPM protocol commands, auto-reconnect manager thread; dedicated WinKeyer setup guide + settings reference in help; JSON poller error guards |
+| **v0.46 Beta** | Club Log credential handling overhauled — passwords no longer pass through URL encoding; correct `application/x-www-form-urlencoded` format; nginx vs PHP 403 distinguished in debug log |
+| **v0.45 Beta** | OmniRig removed; WinKeyer protocol fixes (8N2, correct mode register, init sequence); Club Log simplified (no API key, Upload Designator added); HamLib IC-9100 model corrected to 3068; QRZ subscription link updated; CW audio buffer fix; WinKeyer settings expanded |
 | **v0.44 Beta** | TCI band change QSY from QSO panel; digital spots (FT8/FT4/JS8/DATA/VarAC) → DIGU on Thetis; WinKeyer CW keyer; flrig bidirectional band/mode control; flrig Digital/RTTY Mode Name fields; ITU Region selector; WARC bands; TCI enable/disable toggle; Debug & Diagnostics |
-| **v0.43 Beta** | Club Log real-time upload; ARRL LoTW TQSL CLI upload; OmniRig v1 COM rig control; eQSL.cc upload; rotator polling improvements |
+| **v0.43 Beta** | Club Log real-time upload; ARRL LoTW TQSL CLI upload; eQSL.cc upload; rotator polling improvements |
 | **v0.42 Beta** | ARRL LoTW upload via TQSL CLI (`-x` flag, no GUI required); Station Location name configuration |
 | **v0.41 Beta** | Major layout redesign — dual control columns, larger fonts throughout, Snap button repositioned on CW page, general UI polish |
 | **v0.40 Beta** | CW waterfall layout improvements; AFC and tone controls refinement; waterfall performance optimizations |
