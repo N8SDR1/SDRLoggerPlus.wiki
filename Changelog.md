@@ -19,7 +19,8 @@ The in-app changelog always reflects the version you have installed.
 
 | Version | Highlights |
 |---------|------------|
-| **v0.51 Beta** | CW decoder threshold range extended to 90%; proportional hysteresis (scales with threshold level, fixes low-threshold stickiness and high-threshold dead zone); PayPal donation link fix |
+| **v0.52 Beta** | Major CW decoder overhaul: lookback edge buffer, reduced MF smearing, faster envelope decay, noise floor holdoff, peak re-snap at word gaps, wider space classifier, faster bootstrap, sample-based timing, Morse table fixes (comma/question mark/close paren/colon/semicolon), default threshold 35%, proportional hysteresis, range to 90%; update notification pre-release fix; PayPal link fix |
+| **v0.51 Beta** | CW decoder threshold range to 90%; proportional hysteresis; PayPal donation link fix |
 | **v0.50 Beta** | RBN Band-Opening Alerts (6m/2m/70cm/10m with distance-based detection via skimmer grids, voice announce, per-band cooldown); Update notification (checks GitHub on startup, clickable banner badge); QSO Log search adds Remarks & Contest/Event; QSO Log Prev/Next pagination with dynamic page sizing; Panel vertical resize for QSO Log, DX Cluster, Distance Map; DX Cluster scrolling; 70cm band mapping |
 | **v0.49 Beta** | Installer fixed (launcher.py entry point restored); CW decoder: DSP Filter + Noise Blanker toggles for conventional rigs, Farnsworth spacing support, AFC multi-signal rejection, QSB/fading recovery; Club Log credential test switched to getlotwstate.php |
 | **v0.47 Beta** | K1EL WinKeyer hardware CW keyer — full implementation with settings UI, auto-detect COM ports, amber badge, PINCFG/Mode Register/PTT/WPM protocol commands, auto-reconnect manager thread; dedicated WinKeyer setup guide + settings reference in help; JSON poller error guards |
