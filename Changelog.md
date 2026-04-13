@@ -1,6 +1,6 @@
 # Changelog
 
-SDRLogger+ follows a rolling beta release cycle. Each version is tagged and released on GitHub with a detailed changelog entry.
+SDRLogger+ version history. Each version is tagged and released on GitHub with a detailed changelog entry.
 
 ---
 
@@ -19,7 +19,8 @@ The in-app changelog always reflects the version you have installed.
 
 | Version | Highlights |
 |---------|------------|
-| **v0.53 Beta** | POTA Spots in DX Cluster panel (live pota.app feed, click-to-fill with park ref); Delete Database option; Contest/Event/Park field rename; CW Snap/Exact toggle switch |
+| **v1.01** | **First full release!** POTA Spots (live pota.app feed, DX return button, smart P2P fill); Delete Database; Contest/Event/Park rename; CW Snap/Exact always-lit toggle; TX input auto-clear; column resize fix; wider default columns; updated credits |
+| **v0.53 Beta** | (Rolled into v1.01) |
 | **v0.52 Beta** | Major CW decoder overhaul (lookback edge buffer, reduced MF smearing, noise floor holdoff, peak re-snap, wider space classifier, faster bootstrap, sample-based timing, Morse table fixes); update notification pre-release fix; PayPal link fix |
 | **v0.51 Beta** | CW decoder threshold range to 90%; proportional hysteresis; PayPal donation link fix |
 | **v0.50 Beta** | RBN Band-Opening Alerts (6m/2m/70cm/10m with distance-based detection via skimmer grids, voice announce, per-band cooldown); Update notification (checks GitHub on startup, clickable banner badge); QSO Log search adds Remarks & Contest/Event; QSO Log Prev/Next pagination with dynamic page sizing; Panel vertical resize for QSO Log, DX Cluster, Distance Map; DX Cluster scrolling; 70cm band mapping |
