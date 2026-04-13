@@ -19,6 +19,7 @@ The in-app changelog always reflects the version you have installed.
 
 | Version | Highlights |
 |---------|------------|
+| **v1.02** | DXCC Entity Lookup (cty.dat — entity, continent, CQ/ITU zone below callsign); Worked-Before indicators (green = new entity, cyan = new band/mode); DX Cluster & POTA spot colour-coding; ADIF File Monitor (2 slots, byte-offset tracking for VarAC/MSHV); Tabbed Settings (5 tabs); Tabbed Help Guide (6 tabs); P2P field fix |
 | **v1.01** | **First full release!** POTA Spots (live pota.app feed, DX return button, smart P2P fill); Delete Database; Contest/Event/Park rename; CW Snap/Exact always-lit toggle; TX input auto-clear; column resize fix; wider default columns; updated credits |
 | **v0.53 Beta** | (Rolled into v1.01) |
 | **v0.52 Beta** | Major CW decoder overhaul (lookback edge buffer, reduced MF smearing, noise floor holdoff, peak re-snap, wider space classifier, faster bootstrap, sample-based timing, Morse table fixes); update notification pre-release fix; PayPal link fix |
