@@ -113,19 +113,6 @@ An alternative (or supplement) to TCI for radio control, using the HamLib rigctl
 
 ---
 
-## OmniRig
-
-OmniRig is a Windows COM-based rig control server. SDRLogger+ supports OmniRig v1 for frequency and mode follow on rigs that OmniRig supports.
-
-| Field | Default | Description |
-|-------|---------|-------------|
-| **Enable OmniRig** | Off | Check to activate OmniRig polling. |
-| **Rig Number** | `1` | OmniRig rig index (1 or 2, matching your OmniRig configuration). |
-
-> **Note:** OmniRig must be installed and configured separately. Configure your rig in the OmniRig application before enabling it here.
-
----
-
 ## WinKeyer
 
 WinKeyer provides hardware CW keying via the K1EL WinKeyer protocol (WKmini, WK2, WK3, WKUSB). When configured, SDRLogger+ sends CW directly to the keyer over a serial COM port, bypassing the need for TCI or HamLib keying.
@@ -146,7 +133,6 @@ SDRLogger+ uses the following priority order when sending CW:
 1. **TCI** — keying via Thetis TCI `cw_msg_send` command (requires TCI connection)
 2. **WinKeyer** — hardware keying via K1EL WinKeyer serial protocol
 3. **HamLib** — keying via rigctld `\send_morse` command
-4. **OmniRig** — (limited CW support depending on rig)
 
 The first available and enabled method in this order is used automatically.
 
@@ -167,7 +153,7 @@ Callsign lookups and logbook upload via QRZ XML.
 | **Logbook API Key** | Found in your QRZ account under *Logbook → Settings → API Key*. |
 | **Auto-upload QSOs** | When enabled (ON by default), QSOs are pushed to your QRZ logbook automatically on save. |
 
-> **Important:** Callsign lookups and logbook upload require an active **QRZ XML Data subscription** ($35.95/year as of 2025). A free QRZ account will not work for lookups.
+> **Important:** Callsign lookups and logbook upload require an active [**QRZ XML Data subscription**](https://shop.qrz.com/collections/subscriptions). A free QRZ account will not work for lookups.
 
 ---
 
@@ -214,10 +200,10 @@ Real-time QSO upload to Club Log.
 
 | Field | Description |
 |-------|-------------|
-| **API Key** | Your Club Log API key (found in your Club Log account settings). |
 | **Email** | The email address associated with your Club Log account. |
-| **Password** | Your Club Log account password. |
-| **Callsign** | Your callsign as registered on Club Log. |
+| **Application Password** | A separate password for API access — set in your Club Log account settings. This is **not** your regular login password. |
+| **Callsign** | The callsign to upload under. Leave blank to use your station callsign. |
+| **Upload Designator** | A single letter (default `B`) added to uploaded records to prevent duplicate uploads on future sessions. |
 | **Enable Club Log** | Check to enable real-time uploads. |
 
 > **Warning:** Club Log enforces IP-level blocking if too many `403 Forbidden` errors are received. If your credentials are incorrect, fix them in Settings immediately. Repeated failed uploads can result in your IP being temporarily blocked by Club Log's firewall until the credentials are corrected.
@@ -246,6 +232,46 @@ Receives QSOs automatically from external digital mode software.
 | Log4OM | UDP or TCP (ADIF) |
 
 See the [Digital Modes](Digital-Modes) page for per-app setup instructions.
+
+---
+
+## 🛰 Satellite (S.A.T. Controller)
+
+Configures the integration with the **CSN Technologies S.A.T. satellite controller**. Located in its own dedicated **🛰 Satellite** tab in the Settings panel (separate from the POTA & Display tab).
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| **Enable S.A.T. Integration** | Off | Master toggle. When checked, SDRLogger+ polls the S.A.T.'s `/track` API and listens on the UDP ports below. |
+| **S.A.T. IP Address** | (blank) | The IP address of your S.A.T. controller on your local network (e.g. `192.168.200.194`). |
+| **UDP Broadcast Port** | `9932` | The port SDRLogger+ listens on for the S.A.T.'s event broadcasts (BOOT, START TRACK, AOS, LOS, TRANSPONDER, QSO, STOP). |
+| **QSO Log Port (ADIF)** | `1100` | The port SDRLogger+ listens on for ADIF QSO records pushed by the S.A.T.'s **QSO LOG TYPE** feature. |
+
+### Setup Walkthrough
+1. Find your S.A.T.'s IP from its web UI (or check your router's DHCP table) and enter it above
+2. On the S.A.T., go to **LOCATION** and set:
+   - **QSO LOG TYPE:** ACLog (or N1MM, Log4OM, HRD — all work)
+   - **QSO LOG IP:** Your PC's IP address
+   - **QSO LOG PORT:** `1100` (must match the value above)
+3. Open Windows Firewall for both UDP ports — see the [Satellite Mode](Satellite-Mode) wiki page for the exact `netsh` commands
+4. Switch to **🛰 SAT** mode using the **General / 🏕 POTA / 🛰 SAT** toggle in the header
+
+For full details on the SAT QSO entry form, the live tracking panel, real-time QSO push, and the **⬇ Fetch S.A.T. Log** button, see the [Satellite Mode](Satellite-Mode) wiki page.
+
+> **Tip:** A gold **S.A.T.** badge appears in the header bar (next to TCI/FLRIG/HAMLIB) when in SAT mode and the S.A.T. is connected. The badge text updates with the active satellite name (e.g. `S.A.T. SO-50`).
+
+---
+
+## 🏆 Awards Dashboard
+
+The Awards Dashboard is accessed from the main UI (or by navigating to `/awards`). It does not require any settings configuration — it builds its data automatically from your QSO log using the same DXCC entity, CQ Zone, and prefix lookups used throughout SDRLogger+.
+
+Four trackers are included:
+- **DXCC** — 340 entities worldwide
+- **WAS** — Worked All States (USA)
+- **WAZ** — Worked All Zones (CQ, 1–40)
+- **WPX** — Worked All Prefixes
+
+For a complete walkthrough of the dashboard, filter and sort options, and what counts toward each award, see the [Awards](Awards) wiki page.
 
 ---
 
@@ -301,7 +327,7 @@ Provides tools for troubleshooting and reporting issues.
 
 ### What the Debug Report Contains
 
-- Current TCI, flrig, HamLib, OmniRig, and WinKeyer connection status
+- Current TCI, flrig, HamLib, and WinKeyer connection status
 - Sanitized copy of your settings (all passwords and API keys are replaced with `***`)
 - Last 200 entries from the in-memory rolling log, including:
   - Rig control operations (frequency polls, mode changes, spot tunes)
@@ -314,3 +340,4 @@ Provides tools for troubleshooting and reporting issues.
 - When diagnosing intermittent rig control problems, reproduce the issue then immediately download the report — the rolling log captures the relevant events.
 
 > **Note:** The debug log is held in memory only and is cleared when SDRLogger+ restarts. If you experience an issue, download the report before restarting the application.
+
