@@ -249,13 +249,15 @@ Configures the integration with the **CSN Technologies S.A.T. satellite controll
 ### Setup Walkthrough
 1. Find your S.A.T.'s IP from its web UI (or check your router's DHCP table) and enter it above
 2. On the S.A.T., go to **LOCATION** and set:
-   - **QSO LOG TYPE:** ACLog (or N1MM, Log4OM, HRD — all work)
+   - **QSO LOG TYPE:** **N1MM** ⭐ recommended (fastest QSO push). ACLog and Log4OM also work but are noticeably slower.
    - **QSO LOG IP:** Your PC's IP address
    - **QSO LOG PORT:** `1100` (must match the value above)
 3. Open Windows Firewall for both UDP ports — see the [Satellite Mode](Satellite-Mode) wiki page for the exact `netsh` commands
 4. Switch to **🛰 SAT** mode using the **General / 🏕 POTA / 🛰 SAT** toggle in the header
 
-For full details on the SAT QSO entry form, the live tracking panel, real-time QSO push, and the **⬇ Fetch S.A.T. Log** button, see the [Satellite Mode](Satellite-Mode) wiki page.
+For full details on the SAT QSO entry form, the live tracking panel, real-time QSO push, the **⬇ Fetch S.A.T. Log** button, and the **🧹 Dedupe** button, see the [Satellite Mode](Satellite-Mode) wiki page.
+
+> **Note (v1.06+):** SDRLogger+ only listens to and polls the S.A.T. while you are in 🛰 SAT mode. Switching to General or POTA stops all SAT traffic and frees the UDP ports. Ideal if you leave your S.A.T. powered on continuously.
 
 > **Tip:** A gold **S.A.T.** badge appears in the header bar (next to TCI/FLRIG/HAMLIB) when in SAT mode and the S.A.T. is connected. The badge text updates with the active satellite name (e.g. `S.A.T. SO-50`).
 
@@ -340,4 +342,3 @@ Provides tools for troubleshooting and reporting issues.
 - When diagnosing intermittent rig control problems, reproduce the issue then immediately download the report — the rolling log captures the relevant events.
 
 > **Note:** The debug log is held in memory only and is cleared when SDRLogger+ restarts. If you experience an issue, download the report before restarting the application.
-
