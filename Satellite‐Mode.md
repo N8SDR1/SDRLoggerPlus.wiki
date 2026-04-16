@@ -17,6 +17,20 @@ When in **SAT mode**, SDRLogger+ transforms its UI for satellite operating:
 
 ---
 
+## When SDRLogger+ Talks to the S.A.T.
+
+SDRLogger+ **only listens to and polls the S.A.T. while you are in 🛰 SAT mode** (v1.06+). Switching to General or POTA stops all SAT traffic and frees the UDP ports. This is ideal for operators who leave the S.A.T. powered on continuously but only want SDRLogger+ to interact with it during active satellite sessions.
+
+| Mode | SAT Listeners | S.A.T. Badge |
+|------|---------------|--------------|
+| General | ❌ All listeners stopped, ports 1100 + 9932 free | Hidden |
+| 🏕 POTA | ❌ All listeners stopped, ports 1100 + 9932 free | Hidden |
+| 🛰 SAT | ✅ UDP, ADIF, /track poll, /adif poll all active | Visible — gold when connected, red when offline |
+
+The gold **S.A.T.** badge in the header bar is your confirmation that SDRLogger+ is actively talking to the S.A.T. If you're in SAT mode and the badge stays red ("S.A.T. OFFLINE"), check your S.A.T. IP address and that the device is powered on / reachable.
+
+---
+
 ## How It Works
 
 SDRLogger+ communicates with the S.A.T. controller over four complementary network channels — all standards-based, no reverse engineering:
@@ -51,9 +65,11 @@ On the S.A.T. web UI → **LOCATION** section, set:
 
 | Field | Value |
 |-------|-------|
-| **QSO LOG TYPE** | `ACLog` (or N1MM, Log4OM, HRD — all send standard ADIF) |
+| **QSO LOG TYPE** | **N1MM** ⭐ recommended (fastest QSO push). ACLog and Log4OM also work but are noticeably slower. |
 | **QSO LOG IP** | Your PC's IP address |
 | **QSO LOG PORT** | `1100` (must match SDRLogger+ "QSO Log Port") |
+
+> **Tip:** N1MM format produces the quickest end-to-end response — typically <3 seconds from pressing ADD ENTRY on the S.A.T. to the QSO appearing in SDRLogger+. ACLog can take 5+ seconds; Log4OM is in between.
 
 ### 3. Open Windows Firewall
 
@@ -132,12 +148,22 @@ This works with any of the S.A.T.'s QSO LOG TYPE options (N1MM, DXKeeper, HRD, L
 
 The S.A.T. controller stores up to **100 QSO log entries** internally. The **⬇ Fetch S.A.T. Log** button (in the connection bar of the Satellite Status panel) pulls the entire stored log directly from the S.A.T. via its `/adif` endpoint.
 
-Smart **duplicate detection** (callsign + date + time-to-the-minute) ensures no double entries — you can hit the button anytime without worry.
+Smart **duplicate detection** (callsign + date + sat name within a ±5 minute window) ensures no double entries — you can hit the button anytime without worry.
 
 **Use this when:**
 - SDRLogger+ wasn't running during a session and QSOs are sitting on the S.A.T.
 - You want to verify nothing was missed after a pass
 - Before clearing the S.A.T.'s internal log
+
+---
+
+## "🧹 Dedupe" Button
+
+The orange **🧹 Dedupe** button (next to ⬇ Fetch in the connection bar) cleans up duplicate SAT QSOs already in your log. It scans all QSOs with `prop_mode=SAT` and removes copies where the callsign, date, and satellite name match within a ±5-minute window.
+
+The **earliest copy is kept** — that one usually has the most complete data (band, frequency, transponder) from the original UDP push. You'll be asked to confirm before any rows are deleted.
+
+> **Note:** In normal use (v1.06+), you should never need this button — the dedup logic prevents duplicates from being inserted in the first place. It exists for cleaning up legacy duplicates from older versions or unusual edge cases.
 
 ---
 
