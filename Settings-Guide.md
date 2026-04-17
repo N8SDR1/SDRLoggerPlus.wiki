@@ -152,6 +152,7 @@ Callsign lookups and logbook upload via QRZ XML.
 | **Password** | Your QRZ.com password. |
 | **Logbook API Key** | Found in your QRZ account under *Logbook → Settings → API Key*. |
 | **Auto-upload QSOs** | When enabled (ON by default), QSOs are pushed to your QRZ logbook automatically on save. |
+| **QRZ Button Behavior** *(v1.06.1+)* | Radio choice controlling what happens when you click the **QRZ** button on the QSO entry panel: *Show callsign info popup* (default, in-app modal with name/QTH/grid/zone) or *Open the callsign's QRZ.com page in a new browser tab*. Both modes still auto-fill Name & QTH from QRZ/HamQTH. |
 
 > **Important:** Callsign lookups and logbook upload require an active [**QRZ XML Data subscription**](https://shop.qrz.com/collections/subscriptions). A free QRZ account will not work for lookups.
 
@@ -253,9 +254,11 @@ Configures the integration with the **CSN Technologies S.A.T. satellite controll
    - **QSO LOG IP:** Your PC's IP address
    - **QSO LOG PORT:** `1100` (must match the value above)
 3. Open Windows Firewall for both UDP ports — see the [Satellite Mode](Satellite-Mode) wiki page for the exact `netsh` commands
-4. Switch to **🛰 SAT** mode using the **General / 🏕 POTA / 🛰 SAT** toggle in the header
+4. Switch to **🛰 SAT** mode using the **📓 General / 🏕 POTA / 🛰 SAT** toggle in the QSO panel header
 
-For full details on the SAT QSO entry form, the live tracking panel, real-time QSO push, the **⬇ Fetch S.A.T. Log** button, and the **🧹 Dedupe** button, see the [Satellite Mode](Satellite-Mode) wiki page.
+For full details on the SAT QSO entry form, the live tracking panel, real-time QSO push, the **⬇ Fetch S.A.T. Log** button, the **🧹 Dedupe** button, and the satellite map panel (Blue Marble + live ground track), see the [Satellite Mode](Satellite-Mode) wiki page.
+
+> **Tip (v1.06.1+):** The mode toggle in the QSO panel header has been enlarged and the General button now carries a 📓 notepad icon for visual parity with 🏕 POTA and 🛰 SAT. Dock panel arrangements are also now saved **per-mode** — General, POTA, and SAT each remember their own layout independently.
 
 > **Note (v1.06+):** SDRLogger+ only listens to and polls the S.A.T. while you are in 🛰 SAT mode. Switching to General or POTA stops all SAT traffic and frees the UDP ports. Ideal if you leave your S.A.T. powered on continuously.
 
@@ -274,6 +277,24 @@ Four trackers are included:
 - **WPX** — Worked All Prefixes
 
 For a complete walkthrough of the dashboard, filter and sort options, and what counts toward each award, see the [Awards](Awards) wiki page.
+
+---
+
+## 📡 Propagation Forecast *(v1.07+)*
+
+Settings for the in-app **📡 VOACAP** propagation-forecast popup (opened from the chip next to the Entity info in the QSO entry panel). Everything here is client-side only — changing values has **no effect** on TCI, S.A.T., DX cluster, solar data polling, or any other running routine.
+
+| Setting | Description |
+|---|---|
+| **Show 📡 VOACAP chip in QSO entry panel** | Master toggle for the inline chip. Default **on**. Chip is always hidden in 🛰 SAT mode regardless of this setting (HF propagation doesn't apply to LOS satellite passes). |
+| **TX Power (W)** | Average transmit power in watts. Default `100`. Used to compute EIRP (`30 + 10·log(P) + G_tx`). |
+| **TX Antenna Gain (dBi)** | Your transmit antenna gain. Default `5`. Rough references: dipole ≈ +2, vertical ≈ 0, 3-el yagi ≈ +8, hex beam ≈ +6. |
+| **RX Antenna Gain (dBi)** | Assumed gain at the far station. Default `5`. |
+| **Noise Environment** | CCIR Recommendation P.372 atmospheric / man-made noise model by environment. Options: *Quiet rural · Rural · Residential (default) · Industrial · City / high QRM*. Frequency-scaled automatically per P.372-13 and computed in 2.5 kHz SSB-equivalent bandwidth. |
+| **Include sporadic E boost** | Applies a summer-hemisphere random enhancement on 24 / 28 / 50 MHz for short paths (400–2300 km). Deterministic per UTC hour so the 24-hour chart doesn't flicker. Default **on**. |
+| **Use long path** | Flips distance to 40,075 − d and places the midpoint at the antipode for solar illumination. Default **off** (short path). |
+
+> The forecast popup opens at 1560 × 1120 and self-labels its predictions as SDRLogger+'s own simplified estimate. For authoritative predictions using the full ITS Fortran engine, the popup's big CTA button links out to [voacap.com/hf/](https://www.voacap.com/hf/) with your path pre-loaded.
 
 ---
 
