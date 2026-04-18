@@ -14,7 +14,23 @@ Your station identification — these fields auto-fill into every logged QSO so 
 |-------|-------------|
 | **Callsign** | Your amateur radio callsign (e.g. `N8SDR`). Used in all log entries, CW macros, and uploads. |
 | **Name** | Your operator name (e.g. `Mike`). Used in CW macros (`{MYNAME}`) and display. |
+| **Grid Square** | Your 4- or 6-character Maidenhead locator (e.g. `EM79rj`). Drives distance/bearing math, the station marker on every map, RBN proximity alerts, and the propagation forecast's TX endpoint. |
+| **Distance Map Style** *(v1.08+)* | Tile basemap for the General/POTA distance map. Three options — see below. |
 | **ITU Region** | Your ITU region: **1** (Europe/Africa/Middle East), **2** (Americas), or **3** (Asia/Pacific). Default is Region 2. |
+
+### Distance Map Style *(v1.08+)*
+
+Pick the basemap rendered behind your QTH marker, DX markers, and great-circle path lines on the General and POTA distance map. All three styles are free, no-API-key, EPSG:3857 (Web Mercator) — swapping is purely cosmetic and never affects distance, bearing, or marker positioning math.
+
+| Style | Look | Best for |
+|-------|------|----------|
+| **Voyager** *(default)* | Bright, color borders, clear country / state / city labels | Everyday logging — quick visual ID of where DX is |
+| **Positron** | Very light, minimalist, near-grayscale | Bright monitor / daylight operating, maximum readability |
+| **Dark Matter** | Dark theme with brightness/contrast boost (matches the SAT map) | Night ops, dark-room shacks, visual consistency across modes |
+
+The picker is a hot-swap — choose a style, click **Save**, and the tile layer is replaced in place. No reload, no marker re-init.
+
+The SAT map keeps its dedicated Dark Matter tiles regardless of this setting; the yellow footprint and satellite diamond pop best against a dark backdrop.
 
 ### ITU Region
 
@@ -280,7 +296,7 @@ For a complete walkthrough of the dashboard, filter and sort options, and what c
 
 ---
 
-## 📡 Propagation Forecast *(v1.07+)*
+## 📡 Propagation Forecast *(v1.08+)*
 
 Settings for the in-app **📡 VOACAP** propagation-forecast popup (opened from the chip next to the Entity info in the QSO entry panel). Everything here is client-side only — changing values has **no effect** on TCI, S.A.T., DX cluster, solar data polling, or any other running routine.
 
