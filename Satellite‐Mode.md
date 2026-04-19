@@ -14,6 +14,7 @@ When in **SAT mode**, SDRLogger+ transforms its UI for satellite operating:
 - A **SAT-specific QSO entry form** with auto-populated satellite, frequency, and mode fields
 - **Satellite-optimized log columns** (Callsign, Satellite, Grid, Date, Time, Mode, Up↑/Dn↓ Freq, RST, Remarks)
 - A gold **S.A.T. badge** in the header that mirrors the live status (e.g. `S.A.T. SO-50` when actively tracking)
+- The azimuth-only **Rotator Control** dock panel is **auto-hidden** (v1.06.1+) — satellite tracking uses the S.A.T.'s own AZ/EL rotator, so the logger's azimuth panel is not applicable. It reappears automatically when you switch back to General or POTA mode.
 
 ---
 
@@ -111,6 +112,39 @@ Replaces the DX Cluster panel when in SAT mode. Refreshes every 2 seconds from t
 ### Connection Bar
 - **S.A.T. Live** indicator with grid square, GPS sat count, and ADIF port
 - **⬇ Fetch S.A.T. Log** button (see below)
+
+---
+
+## 🛰 Satellite Map Panel *(v1.06.1+)*
+
+When you switch into SAT mode, the **Distance Map** panel is automatically hidden and replaced by a dedicated **🛰 Satellite Map** panel in the same slot. Flip back to General or POTA and the Distance Map returns — no manual panel juggling required.
+
+The satellite map is a full-globe plate carrée (equirectangular) projection rendered on NASA's Blue Marble Next Generation imagery. It updates every 2 seconds from the same `/track` data feeding the status panel, so there's no additional network traffic to the S.A.T.
+
+### What's on the map
+
+| Element | Description |
+|---------|-------------|
+| **Blue Marble imagery** | Free NASA EOSDIS GIBS tiles (EPSG:4326). Natural earth colouring, no API key required. |
+| **Yellow diamond** | The actively-tracked satellite's sub-point. Matches the visual style used on the CSN S.A.T. controller's own display. |
+| **Yellow footprint circle** | The satellite's coverage radius, computed from altitude using the 0° geometric-horizon formula (`r = R · acos(R / (R + h))`) so the drawn circle matches the CSN S.A.T. controller's own MAP panel. Typical radii: ISS (~420 km) ≈ 2,300 km; SO-50 (~610 km) ≈ 2,680 km; RS-44 (~1,200 km) ≈ 3,580 km. |
+| **Cyan ground track** | Approximately three forward orbits plus ~90 min of trailing track, propagated client-side via SGP4 from the latest Celestrak TLE. Antimeridian crossings are split cleanly (no lines racing across the Pacific). Timestamp labels at both ends show UTC. |
+| **Cyan station dot** | Your QTH, either from your saved grid square or (if GPS-locked) the S.A.T.'s live GPS position. |
+| **Yellow beam line** | A dashed line from your station to the satellite sub-point — a quick visual "which way is it?" for directional antenna work. |
+| **Equator + graticule** | A faint white lat/lon grid at 30° increments, with a cyan equator and prime meridian, keeps the projection legible without dominating the imagery. |
+
+### Ground track details *(Tier 2)*
+
+- TLEs are fetched from Celestrak's `amateur.txt` feed via `/api/sat/tle?sat=<name>` and cached server-side for **6 hours** — you won't hammer their servers when switching satellites.
+- Name matching is fuzzy: `ISS` resolves to `ISS (ZARYA)`, `RS-44` to `RS-44 & BREEZE-KM R/B`, and so on. If a satellite isn't in `amateur.txt` the track quietly skips; the sub-point, footprint, and beam line still render.
+- Orbital propagation uses [satellite.js](https://github.com/shashwatak/satellite-js) (SGP4) entirely in the browser — no server-side TLE math.
+- The track automatically refreshes whenever the tracked satellite changes, and every ~2 minutes regardless, so the path stays current as the orbit advances.
+
+### Panel positioning
+
+The Satellite Map is a regular dock panel — you can drag it to any column, collapse it, or resize it just like every other panel. **Per-mode dock layouts** *(v1.06.1+)* mean the position you choose in SAT mode is remembered independently from your General and POTA layouts. Move the sat map to the wide middle column for a pass, flip to General, and your General arrangement snaps back unchanged.
+
+> **Tip:** If the map ever loads grey after a mode switch, Leaflet is waiting for its container to settle — the app fires `invalidateSize()` automatically ~200ms after any layout change. If you see it, it'll self-correct within a second.
 
 ---
 
