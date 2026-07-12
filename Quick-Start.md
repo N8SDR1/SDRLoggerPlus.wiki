@@ -1,0 +1,56 @@
+# Quick Start
+
+From download to your first logged QSO in a few minutes.
+
+## 1. Install
+
+Grab the latest build for your OS from the **[Releases page](https://github.com/N8SDR1/SDRLoggerPlus/releases/latest)** and run it:
+
+- **Windows** — `SDRLoggerPlus-X.Y.Z-win-x64.exe` (NSIS installer)
+- **macOS** — `SDRLoggerPlus-X.Y.Z-mac-arm64.dmg`
+- **Linux** — `SDRLoggerPlus-X.Y.Z-linux-x86_64.AppImage` (mark executable, then run)
+
+Full detail on the **[Installation](Installation)** page.
+
+## 2. Set your station
+
+Open **Settings** (⚙ in the header) → **Station** and enter your **callsign**, name, and grid.
+Callbook lookups need your call. While you're there, add a callbook under
+**Settings → Web Logbooks → QRZ** (or HamQTH) so lookups auto-fill name / country / grid.
+
+## 3. Connect a radio (optional)
+
+From the **Rig** panel, pick a connection — see **[Supported Radios](Supported-Radios)**:
+
+- **TCI** (Lyra / Thetis / SunSDR) — also lights up the **panadapter** and S-meter. Adding a TCI rig runs a quick connection check first, so a wrong port tells you right away.
+- **Hamlib** — universal CAT for Icom / Yaesu / Kenwood / … via `rigctld`.
+- **flrig** — bridge to flrig's rig database.
+
+With a radio connected, frequency / band / mode track automatically as you tune.
+
+## 4. Log a QSO
+
+In the **Log Entry** panel, type a callsign — the callbook lookup fills in name, country,
+grid, and distance/bearing, and the 2D map / 3D globe focuses the station. Fill RST, add any
+notes, and hit **Log QSO**. Your contact drops into **Log History** and counts toward every
+award tracker.
+
+Pick your **log mode** with the General / **POTA** / **SAT** tabs at the top of Log Entry
+(remembered across sessions).
+
+## 5. Arrange your workspace
+
+Every panel **docks and drags** — grab a title bar to move, split, or tab panels however you
+like, and it's remembered across sessions. Save named layouts under
+**Settings → Appearance → Layout Presets**.
+
+---
+
+## Next steps
+
+- 📻 **[Supported Radios](Supported-Radios)** — TCI / Hamlib / flrig detail
+- ⭐ **[The Lyra Combo Link](Lyra-Combo-Link)** — the deep two-way tie-in with Lyra
+- ✅ **[Feature Status](Feature-Status)** — everything the app does
+- 📖 **In-app Help** — the full manual lives in **About → Help**
+
+**See also:** [Installation](Installation) · [Troubleshooting](Troubleshooting)

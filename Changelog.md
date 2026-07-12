@@ -1,62 +1,178 @@
 # Changelog
 
-SDRLogger+ version history. Each version is tagged and released on GitHub with a detailed changelog entry.
+All notable changes to SDRLoggerPlus v2 are recorded here.
+This file is bundled with the app and shown in About → Changelog.
 
----
+## 2026-07-10 — v2.1.0 "Vega" 🌟
 
-## Full Changelog
+Feature release on the 2.0 "Vega" line.
 
-The complete, detailed changelog is maintained in two places:
+### New
+- **Units — Imperial / Metric master toggle** (Settings → Appearance). One
+  switch drives distance, satellite range/altitude, wind, temperature, and
+  lightning proximity. The Weather wind switch can still override it (defaults
+  to follow the master).
+- **WSJT-X / JTDX** now has its own Settings section, with a **second
+  independent UDP source** — auto-log from two decoders at once (e.g. WSJT-X
+  and JTDX on separate ports).
+- **AI talk points — bring your own provider.** Chat AI works with any
+  OpenAI-compatible endpoint via a Base-URL field: OpenAI, Anthropic, **Groq**,
+  **OpenRouter**, and **Ollama** (local, no key), plus Custom. Provider errors
+  now show the real reason. The Help Guide includes an Ollama setup walkthrough.
+- **POTA Activators filters** — the DX-cluster toolbar on the POTA panel:
+  Follow-rig (Band/Mode), Band, Mode, a Region filter (park location), and
+  search. Follow-rig persists across restarts.
+- **TCI rig setup — connection check + edit.** Adding a TCI rig probes the
+  host:port first, so a wrong port tells you immediately instead of leaving a
+  rig that never connects. Saved rigs now have an Edit button (name/host/port).
+- **Panadapter** — spectrum height (SPC) and spectrum line-colour controls; the
+  palette and line colour live behind a colour gear.
+- **ADIF Monitor** — Browse buttons to pick the watched `.adi` files.
 
-- **In the repository:** [`CHANGELOG.txt`](https://github.com/N8SDR1/SDRLoggerPlus/blob/main/CHANGELOG.txt) in the repository root.
-- **Inside the app:** Navigate to `/changelog` in your running SDRLogger+ instance (e.g., `http://127.0.0.1:5000/changelog`) to view the changelog directly in the browser.
+### Improvements
+- Larger, more legible band-activity tiles in the header bar.
+- About page shows the real version number.
+- New landscape splash screen.
 
-The in-app changelog always reflects the version you have installed.
+### Fixes
+- **Lightning proximity alert** now reads the freshest strikes (last ~0–10 min)
+  instead of data up to an hour old — storm warnings reflect current conditions.
 
----
+## 2026-07-08 — v2.0.1
 
-## Version History Summary
+### Fixes
+- **App icon + splash screen** — replaced the leftover QSOThief-lineage
+  artwork with the SDRLogger+ icon. (A dedicated wide splash graphic is
+  still to come in a later release.)
 
-| Version | Highlights |
-|---------|------------|
-| **v1.12** *(2026-04-22)* | 🌩 **Ecowitt support added to Lightning Detection AND High Wind Alerts.** New "Ecowitt" data-source toggles appear alongside the existing Ambient Weather toggles in both subsystems. Three credentials (Application Key + API Key + Gateway MAC, shared between lightning and wind) live in their own card under Settings → Weather Alerts → Lightning Detection. Endpoint: `https://api.ecowitt.net/api/v3/device/real_time`. We force imperial units on the request side (`temp_unitid=2`, `wind_unitid=9`, `rainfall_unitid=13`) so the flat dict drops directly into the existing Ambient code path with zero conversion. A shared 30-second in-process cache keeps both subsystems well under Ecowitt's free-tier 1-call/min/MAC limit even when both are enabled together. Field mapping: `lightning.count_hour` → strikes/hour, `lightning.distance` (km) → distance_km, `wind.wind_speed/gust/direction` → mph/mph/deg. Built using the wx-dashboard project's Ecowitt v3 API adapter as the field-mapping reference. 🌬 **High Wind Alerts gains a mph/kph unit toggle.** Lightning has had a mi/km switch since v1.06 — wind has been mph-only this whole time, leaving non-imperial users guessing at thresholds. Fixed: new `WIND_UNIT` setting (`"mph"` or `"kph"`, persisted in `app_settings.json`, defaults to `"mph"` for backward compatibility). Settings UI gets a Display Unit dropdown next to the threshold inputs — switching the unit live-rescales the threshold numbers AND re-labels the input fields and the tier-help line. Threshold values are still stored INTERNALLY in mph (so the existing severity logic, NWS METAR conversion, and Ambient/Ecowitt fetchers all keep working unchanged), but kph entries convert to mph on save and convert back on load. `_wind_status` now publishes both unit families (`sustained_mph` + `sustained_kph`, `gust_mph` + `gust_kph`) so the 💨 banner text and tooltip render in the user's chosen unit (e.g. `G72kph 48kph WSW` instead of `G45 30mph WSW`) without a second fetch. Existing Ambient credentials and existing wind thresholds are preserved on upgrade. v1.11 features (☕ donate button, 7th-launch DonateNudge, rotator EL removal + bounce fix) carry forward unchanged. |
-| **v1.11** *(2026-04-21)* | ☕ **Quality-of-life pass.** New ☕ donate button added to the header, immediately right of the ⚙ gear (warm amber `#ffb84d`, opacity 0.55 at rest → 1.0 on hover; one click opens the project PayPal page in a new tab — same destination as the donate button at the bottom of the in-app help guide). 🌟 **7th-launch DonateNudge dialog** — two new keys persisted in `app_settings.json` (`launchCount` int incremented once per `main.py` boot, `donateNudgeShown` bool). On the 7th launch (and only that one launch) a centered modal appears on page load asking if SDRLogger+ has been useful enough to deserve a coffee, with a friendly body and two buttons (Maybe later · ☕ Buy me a coffee). Every dismissal path (button, Esc, X, backdrop click) sets `donateNudgeShown=true` so the dialog never returns; new endpoint `POST /api/donate_nudge` persists the flag. 🧭 **Rotator Control panel — EL dropped + bounce eliminated.** Tester reports of a ~15 s panel "bounce" (cosmetic only — ARCO tracking worked perfectly) led us to a 1559-line ARCO TCP debug capture that showed *zero* timeouts, disconnects, or fault transitions: the bounce was never a network/socket issue. Real cause: position-string width changes (`—°` → `245°` → `↻ 245°` → `↻ 245° / 30°`) plus the fault dot toggling between `display:none` and `display:''` were both forcing the flex row to reflow on every poll. Fixes: (1) Position field now displays AZ-only for both PstRotator and ARCO (the `/ NN°` elevation suffix is gone — backend still emits `el` for diagnostics; SAT-mode AZ/EL handling untouched); (2) `#rot-fault-dot` now uses `visibility:hidden` instead of `display:none` so it always reserves space; (3) `.rb-val` got `min-width: 5.5ch; display:inline-block` so the position string can no longer push siblings around as it changes length. v1.10's SAT-map footprint formula carries forward unchanged. Option 3 (EPSG:4326 marker-alignment / plate-carrée look) remains deferred for a later release. |
-| **v1.10** *(2026-04-19)* | 🛰 **SAT map footprint accuracy fix** — the yellow coverage circle on the Satellite map was rendering ~2× too large across every bird. Root cause: the CSN S.A.T. controller's `satFootprint` JSON field is actually the DIAMETER in km (inheriting the predict / Gpredict convention where `satFootprint = 12756.33 · acos(R/(R+h))` at 0° horizon), but we were feeding it to Leaflet as a radius. Rewrote the sizing path in `templates/index.html` to stop trusting the controller's field entirely and compute the footprint radius directly from `satAlt` using the 0° geometric-horizon formula `r = R · acos(R / (R + h))`. Our circle now matches the CSN S.A.T. controller's own MAP panel. Validated against live SO-50 telemetry (alt=605.9 km → new radius 2,679 km matches CSN's reported diameter 5,352.8 km to 0.1%). Backend still emits `sat_footprint_km` for diagnostics but the frontend intentionally ignores it so there's a single source of truth. Help guide + `Satellite-Mode.md` updated with the correct formula and accurate reference numbers: ISS (~420 km) ≈ 2,300 km; SO-50 (~610 km) ≈ 2,680 km; RS-44 (~1,200 km) ≈ 3,580 km. **Known cosmetic nitpick deferred**: because the SAT map uses Web Mercator (EPSG:3857 — conformal), our circles look more uniformly circular across birds than the CSN S.A.T.'s plate-carrée (EPSG:4326) panel, which stretches them horizontally at high latitudes. The footprint math is correct; only the projection-induced visual shape differs. A proper EPSG:4326 solution (marker alignment + equirectangular look) is earmarked for a later release. All v1.09-rc2 / rc1 features roll forward unchanged. |
-| **v1.09-rc2** *(2026-04-18)* | 🔤 **Three-step font scaling** (A · A · A+) added to the page header of `/awards`, `/stats`, and `/feeds` — per-page persistence via `localStorage` key `sdrlogger_ui_scale`, with per-element px overrides so layout stays intact at all three sizes. 🔥 **Hot List polish** — `/feeds` status banner: bumped text + glow on the state pill and Watchlist counter, count + ✕ Clear-All moved off the right edge with 18px gutter, hover-peek tooltip + confirm on Clear-All. Settings → Display → Hot List now has an inline ✕ Clear button next to the callsigns input, using the same 3-way persist (localStorage + POST `/api/settings` + `BroadcastChannel("sdrlogger-hotlist")`) so all open tabs update immediately. 📡 **Smarter Feeds callsign extractor** — three new regex filters in `_looks_like_call()` reject false-positive "callsigns": bands `^\d{1,3}(M\|CM\|MM)$` (kills `10M`, `12M`, `160M`, `70CM`), power `^\d{1,4}(W\|KW\|MW)$` (kills `50W`, `100W`, `1KW`), and Maidenhead grid squares `^[A-R]{2}\d{2}([A-X]{2})?$` (kills `EN82`, `QL64XG`). Plus more blocklist tokens (EME / QRV / QRO / QRP / QTH / STN / OPS / HRS). A soft user-facing hint added to the `/feeds` banner reminding users the extractor is best-effort. 🛠 **Installer** — removed obsolete `WizardResizable=yes` directive from the Inno Setup script so it compiles cleanly with no warnings. |
-| **v1.09-rc1** *(2026-04-18)* | 💾 **Scheduled Auto-Backup** — new Settings → Backup & Restore subsection with Enable checkbox, interval (Daily / Weekly / On-Exit), and retention (default 14). Each run writes raw `.db` copies **and** ADIF exports for both General + POTA databases into one timestamped folder (`backups/SDRLoggerPlus-YYYY-MM-DD_HHMM/`). Retention only prunes the oldest `SDRLoggerPlus-*` folder **after** a successful new write (a failed run never destroys prior backups); pre-delete safety backups are immune. Schedule state persists in `auto_backup_state.json` — closing/reopening within 24 h will not refire Daily. UI shows last-run status, next-due countdown, and a **Run Backup Now** button. 🏆 **Four new award trackers** — **VUCC** (unique 4-char Maidenhead grids per band on VHF/UHF, ARRL thresholds 6m=100 / 2m=100 / 1.25m=50 / 70cm=50 / 33cm=25 / 23cm=25 / 13cm+=10), **5BWAS** (all 50 states on each of 80/40/20/15/10 as a state × band matrix), **5BDXCC** (100+ DXCC entities on each of 80/40/20/15/10 with union count across the five bands), and **WAC** (Worked All Continents — six base continents NA / SA / EU / AS / AF / OC, with Antarctica shown below as a separate endorsement card; per-continent worked-bands chips and sample entity names; gold "achieved" banner when all six base continents are confirmed). 📊 **Statistics Dashboard** at `/stats` — six Chart.js visualizations (QSOs per year bar, by-band donut, by-mode donut, top-10 entities horizontal bar, cumulative-over-time gold filled line, and a 24-cell hour-of-day UTC heatmap), source toggle (General / POTA / Combined), date-range filter (All / This Year / Last 12 Mo / Custom), optional mode filter, five-pill stat strip across the top (total QSOs, years active, unique bands, unique modes, DXCC entities). All math runs server-side in `/api/stats` with a cached `cty.dat` lookup. 📡 **Feeds & Alerts page** at `/feeds` — two tabs: 🏆 **Contests** (live WA7BNM Contest Calendar via iCal with ● LIVE NOW / ⚡ Starts within 24 h badges and a time-window filter); 🌍 **DXpeditions** (live NG3K Announced DX Operations via RSS with **clickable callsign chips** — click to TOGGLE that callsign in/out of your 🔥 Hot List, instantly persisted and broadcast to the running main logger via `BroadcastChannel("sdrlogger-hotlist")`; multi-op DXpeditions get a "+ All" convenience button). 30-min server-side fetch cache with stale-data fallback. Status banner at the top reads the current Hot List behavior (Off / Visual Only / Visual + Voice) — read-only display, the actual enable / TTS toggles still live in main logger Settings → Display → Hot List. Cross-link buttons added between `/awards`, `/stats`, and `/feeds` page headers; matching access cards added to Settings → Awards tab. 🎙 **Station Metadata + expanded CW macros** — five new free-text Settings fields (Rig, Antenna, Power, State, County) used SOLELY as the source for CW keyer macro substitution (NOT per-QSO, NOT written to ADIF). CW token vocabulary expanded from 4 → 12: `{MYCALL} {MYNAME} {MYGRID} {MYRIG} {MYANT} {MYPWR} {MYSTATE} {MYCNTY} {CALL} {NAME} {RST} {NR}` — case-insensitive. New clickable insert buttons in the macro editor modal for each token. Power can be `100W` or `1KW` — sent verbatim. 🌓 **Gray Line overlay** — optional day/night terminator + night-shading polygon on the General/POTA Leaflet maps (not SAT). Auto-recomputes every minute with per-basemap styling for Voyager / Positron / Dark Matter. Toggle at Settings → Station & Rig → **Show Gray Line**; off by default; survives restart. 🧭 **Settings UI reorg** — **Weather Alerts** is now its own Settings tab (Lightning Detection and High Wind Alerts live together there); disclaimer/acceptance gate revised to cover both lightning **and** wind. **Rotator Control** moved from Cluster & Integrations → Station & Rig (hardware belongs with TCI / HamLib / flrig / WinKeyer). Dead METAR links replaced (aviationweather.gov/metar → aviationweather.gov/data/metar/; weather.gov/wrh/timeseries → metar-taf.com). 💨 **High Wind Alerts** (rolled forward from v1.08.2-beta) — three data sources (NWS alerts, NWS METAR, Ambient PWS), three-tier banner (elevated yellow / high orange / extreme red-bouncing), defaults 30 mph sustained / 45 mph gust / 20 min cooldown. ⏱ 60-minute idle timeout (was 3 min); browser tab-close triggers `sendBeacon('/api/explicit_close')` for ~10 s shutdown; intra-app nav survives. ⚡ Lightning **CLOSE BY** bounce animation (cosmetic). 🎛 **ARCO rotator interface** (rolled forward from v1.08.1-beta). |
-| **v1.08** | 🗺 **Map Upgrade Release** — new Distance Map style picker (Settings → Station & Rig → Voyager / Positron / Dark Matter); hot-swaps in place; never affects distance/bearing math. 🛰 **SAT map accuracy pass** — switched to Web Mercator + CartoDB Dark Matter for pixel-perfect station-marker alignment (no more ND drift); footprint now prefers controller's own value (matches S.A.T. MAP panel) with 5°-elevation geodesic-polygon fallback; satellite-name label refreshes when bird changes; station marker always honors typed grid (S.A.T. GPS only as last resort); marker tooltip shows source + lat/lon for verification. 🛰 RBN band-opening alerts now respect live Settings checkboxes immediately on save (WebSocket handlers detached before close to kill the async-close race). All v1.07 propagation-forecast features roll forward unchanged. |
-| **v1.07** | 📡 **Propagation Forecast** — new in-app HF propagation predictor. 📡 VOACAP chip in the QSO entry panel opens a dedicated forecast popup for the current callsign (grid auto-resolved via QRZ/HamQTH). Per-path band-by-band reliability + estimated SNR in dB, plus a 24-hour UTC chart. Full link-budget math: EIRP from your TX power + antenna gain, CCIR Rec P.372 noise model by environment (quiet → city), per-hop free-space + ionospheric loss, K-index geomagnetic penalty, auroral absorption on polar paths, summer sporadic-E boost, optional long-path mode. New **📡 Propagation** Settings tab (TX power, TX/RX antenna gain, noise env, Es enable, long-path, chip on/off). Self-labeled as SDRLogger+'s own simplified estimate with prominent CTA link to voacap.com; large readable popup with ← Return to SDRLogger+ button that re-focuses the main window (no new tab). All math runs client-side — no impact on TCI / SAT / cluster / solar polling. All v1.06.1 features (sat map, per-mode layouts, panadapter coloring) roll forward unchanged. |
-| **v1.06.1** | 🛰 **Satellite Map Panel** (SAT mode) — full-globe Blue Marble map with live sub-point, yellow footprint coverage circle, beam line, and ~3-orbit SGP4 ground track from Celestrak TLEs; auto-swaps in for the Distance Map on entering SAT mode; 🧭 **Per-mode dock layouts** — General / POTA / SAT each remember their own panel arrangement independently; 🎨 **Panadapter Spot Coloring** — category-based colors for spots pushed to Thetis (Needed Entity / New Band / New Mode / Standard / Hot List), all five user-configurable via color pickers; canonical uppercase cache key fixes stale-color misfires; 🎨 Mode toggle made more legible (bigger font/padding, 📓 General icon added for parity with 🏕 POTA / 🛰 SAT); Rotator Control panel auto-hides in SAT mode; removed redundant "SDR Logbook" header label |
-| **v1.06** *(pre-release)* | ⚡ **SAT Performance & Polish + UI fixes** — Mode-gated SAT listeners (UDP ports only opened in 🛰 SAT mode); /adif background poller bypasses firmware UDP delay (<3s QSO arrival); smart 5-minute window dedup prevents multi-path duplicates; new 🧹 Dedupe button for legacy cleanup; in-memory dedup index eliminates 5-7s lag on large databases; launcher fix so SAT listener threads correctly start in installed builds; recommended QSO LOG TYPE updated to N1MM (fastest); 🔧 **Spothole "All sources" save fix** (no more silent revert to "DX Cluster only"); 🆕 **QRZ Button Behavior toggle** (popup vs new browser tab); band activity heatmap now refreshes every 60s |
-| **v1.05** | 🛰 **The Satellite + Awards Update** — Full CSN Technologies S.A.T. controller integration (live AZ/EL, Doppler-corrected freqs, real-time QSO push via ADIF-over-UDP, one-click /adif log fetch with duplicate detection, dedicated SAT mode + UI, gold S.A.T. badge); 🏆 **Awards Dashboard** (DXCC, WAS, WAZ, WPX trackers with band/mode breakdown); System tab cleanup (cleaner update notifier, settings export to backup folder) |
-| **v1.04 Beta** | 🚀 Performance & Stability — QSO save uploads moved to background thread (eliminates 35s UI freeze); reduced HTTP timeouts; lightning source toggles properly disable on save; lightning status clears immediately on settings change; dock panel heights persist across restarts; CW window position/size persists across opens |
-| **v1.03** | ⚡ Lightning Detection (Blitzortung + NOAA/NWS + Ambient Weather, 3-tier colour-coded banner, disclaimer + acceptance gate, 90s polling); Browse buttons for file/directory settings fields; ADIF import confirmation dialog; MSHV field stripping (whitelist-only parsing); Help icon → ?; POTA spot sorting fix; stroke callsign map/distance fix |
-| **v1.02** | DXCC Entity Lookup (cty.dat — entity, continent, CQ/ITU zone below callsign); Worked-Before indicators (green = new entity, cyan = new band/mode); DX Cluster & POTA spot colour-coding; ADIF File Monitor (2 slots, byte-offset tracking for VarAC/MSHV); Tabbed Settings (5 tabs); Tabbed Help Guide (6 tabs); P2P field fix |
-| **v1.01** | **First full release!** POTA Spots (live pota.app feed, DX return button, smart P2P fill); Delete Database; Contest/Event/Park rename; CW Snap/Exact always-lit toggle; TX input auto-clear; column resize fix; wider default columns; updated credits |
-| **v0.53 Beta** | (Rolled into v1.01) |
-| **v0.52 Beta** | Major CW decoder overhaul (lookback edge buffer, reduced MF smearing, noise floor holdoff, peak re-snap, wider space classifier, faster bootstrap, sample-based timing, Morse table fixes); update notification pre-release fix; PayPal link fix |
-| **v0.51 Beta** | CW decoder threshold range to 90%; proportional hysteresis; PayPal donation link fix |
-| **v0.50 Beta** | RBN Band-Opening Alerts (6m/2m/70cm/10m with distance-based detection via skimmer grids, voice announce, per-band cooldown); Update notification (checks GitHub on startup, clickable banner badge); QSO Log search adds Remarks & Contest/Event; QSO Log Prev/Next pagination with dynamic page sizing; Panel vertical resize for QSO Log, DX Cluster, Distance Map; DX Cluster scrolling; 70cm band mapping |
-| **v0.49 Beta** | Installer fixed (launcher.py entry point restored); CW decoder: DSP Filter + Noise Blanker toggles for conventional rigs, Farnsworth spacing support, AFC multi-signal rejection, QSB/fading recovery; Club Log credential test switched to getlotwstate.php |
-| **v0.47 Beta** | K1EL WinKeyer hardware CW keyer — full implementation with settings UI, auto-detect COM ports, amber badge, PINCFG/Mode Register/PTT/WPM protocol commands, auto-reconnect manager thread; dedicated WinKeyer setup guide + settings reference in help; JSON poller error guards |
-| **v0.46 Beta** | Club Log credential handling overhauled — passwords no longer pass through URL encoding; correct `application/x-www-form-urlencoded` format; nginx vs PHP 403 distinguished in debug log |
-| **v0.45 Beta** | OmniRig removed; WinKeyer protocol fixes (8N2, correct mode register, init sequence); Club Log simplified (no API key, Upload Designator added); HamLib IC-9100 model corrected to 3068; QRZ subscription link updated; CW audio buffer fix; WinKeyer settings expanded |
-| **v0.44 Beta** | TCI band change QSY from QSO panel; digital spots (FT8/FT4/JS8/DATA/VarAC) → DIGU on Thetis; WinKeyer CW keyer; flrig bidirectional band/mode control; flrig Digital/RTTY Mode Name fields; ITU Region selector; WARC bands; TCI enable/disable toggle; Debug & Diagnostics |
-| **v0.43 Beta** | Club Log real-time upload; ARRL LoTW TQSL CLI upload; eQSL.cc upload; rotator polling improvements |
-| **v0.42 Beta** | ARRL LoTW upload via TQSL CLI (`-x` flag, no GUI required); Station Location name configuration |
-| **v0.41 Beta** | Major layout redesign — dual control columns, larger fonts throughout, Snap button repositioned on CW page, general UI polish |
-| **v0.40 Beta** | CW waterfall layout improvements; AFC and tone controls refinement; waterfall performance optimizations |
-| *(earlier versions)* | See [`CHANGELOG.txt`](https://github.com/N8SDR1/SDRLoggerPlus/blob/main/CHANGELOG.txt) for full history |
+## 2026-07-08 — v2.0.0 "Vega" 🌟
 
-> **Tip:** Always check the [releases page](https://github.com/N8SDR1/SDRLoggerPlus/releases/latest) and the in-app `/changelog` after updating to see exactly what changed in the new version.
+First production release of SDRLoggerPlus v2 (.NET 10 backend + React /
+Electron). Codename **Vega** — the alpha star of the Lyra constellation,
+for the Lyra ↔ SDRLogger+ integration at the heart of this release.
 
----
+### Lyra Combo Link (headline)
+- Two-way link over the existing TCI socket — no bridge app. Grab a call
+  in Lyra's CW decoder and it populates SDRLogger+ (call + lookup);
+  SDRLogger+ sends the callbook first name back so Lyra's `{NAME}` token
+  fills; a `{LOG}`-tagged CW macro logs the QSO in SDRLogger+ as it sends
+  the signoff.
+- **Auto received-S** — the "S" of RST-Rcvd is computed live from the
+  shared S-meter (SNR-gated), with an Auto/Manual toggle; works on CW,
+  SSB and digital.
+- Survives Lyra restarts (auto-reconnect); a `● Lyra Combo` badge shows
+  when linked. Requires Lyra v0.14.0.
 
-## Reporting Issues
+### Maps
+- **2D Map panel restored** and reworked — a responsive globe + map
+  cockpit that stays usable docked small, the focused call/spot offset
+  clear of the globe, and a **radio-tower DX marker** on the 2D-map globe.
+- **3D globe day/night terminator** with a Settings → Map shade slider.
 
-Found a bug or have a feature request?
+### DX cluster
+- **Follow rig** with independent **Band** and **Mode** toggles — e.g.
+  "CW across all bands" or "CW on the current band only" (CWU/CWL fix).
 
-- Open an issue on [GitHub](https://github.com/N8SDR1/SDRLoggerPlus/issues)
-- Or join the [Discord community](https://fluxer.gg/7UNSp5nW) and post in the support channel
+### Elsewhere
+- **In-app User Guide** (About → Open the User Guide) covering every
+  feature, plus GitHub + Discord links.
+- **"Lyra" theme** (Settings → Appearance) styled after the Lyra SDR.
+- **Analog meter** shows mode + frequency on one line (white RX / red TX),
+  TCI-aware.
+- **Updater** matches Lyra: pre-releases visible, once-per-version, shows
+  the changelog in the prompt.
 
-Please include your SDRLogger+ version, Windows version, and a description of the steps to reproduce the issue.
+## 2026-07-06 — Panadapter deep-clean session
+
+### Fixes
+- **Panadapter spectrum orientation** — un-mirror HL2 baseband so the RF
+  spectrum reads correctly (USB energy right of the VFO, LSB left).
+  Matches Lyra's own panadapter on the same TCI stream.
+- **Panadapter waterfall dynamic range** — auto-track noise floor with
+  a dB-stretch mapping so background pixels reliably sit at LUT[0]
+  regardless of signal strength. Matches Lyra's `AutoDbScaler`.
+- **Panadapter waterfall grid alpha** — bumped from 6% → 35% so the grid
+  is visible without fighting for attention.
+
+### Additions
+- **TCI-driven filter passband overlay** — translucent green rectangle
+  over the RX filter's actual Hz range, with a compact mode + width
+  chip in the header (`USB 100 to +2700 Hz`, `CWU 500 Hz`). Reads
+  TCI's `rx_filter_band` and `cw_pitch` — no per-mode guessing.
+- **Four waterfall palettes** — Classic, Heat, Viridis, Rainbow.
+  Viridis and Rainbow are byte-for-byte identical to Lyra's palettes
+  so the two apps render matching waterfalls side by side.
+- **Panadapter STEP picker** — mouse-wheel tuning step
+  (1 Hz / 10 Hz / 100 Hz / 500 Hz / 1 kHz / 2.5 kHz / 5 kHz / 10 kHz).
+  Shared with the Rig panel's VFO wheel step.
+- **Waterfall floor / ceiling sliders** — dB-stretch style controls
+  that shift/compress the LUT into the interesting signal window.
+
+## 2026-07-06 — POTA + spot + cluster QoL
+
+### Additions
+- **POTA self-spot** — the "Spot Myself" button in the LogEntry POTA
+  banner now POSTs to `api.pota.app/spot`. Set POTA credentials in
+  Settings → Web Logbooks → POTA.
+- **DX cluster outbound spot** — LogEntry's Spot button sends
+  `dx FREQ CALL COMMENT` to the primary DX cluster. Only one cluster
+  gets the spot at a time (clusters peer + relay upstream, so posting
+  to multiple would flag your call as a duplicate source).
+- **Primary spot cluster picker** — Settings → Cluster gains an
+  "Outbound Spots" dropdown to choose which of your configured
+  telnet clusters receives self-spots.
+- **DX cluster spot cap + age filter** — Settings → Cluster gains a
+  Max Spots slider (50–300) and header dropdown for the age filter
+  (5 / 10 / 15 / 30 / 60 min).
+
+### Fixes
+- **TCI spot click-twice-to-set** — LogHub now sends frequency before
+  mode on the TCI path, matching Lyra's expected order. First click
+  lands correctly.
+- **TCI CWU/CWL routing** — inbound `modulation:0,CW` now derives
+  CWU / CWL from the current dial (>10 MHz = CWU, <10 MHz = CWL,
+  standard ham convention).
+- **HamQTH lookup stall** — dropped 15 s → 5 s timeout, added a
+  negative-result cache, hard-stopped at 6 s in the LogHub chain so
+  a slow HamQTH server can't hang the callsign panel.
+
+## 2026-07-05 — eQSL + UDP ADIF + Log-entry mode arc
+
+### Additions
+- **eQSL.cc real-time upload** — every logged QSO fires an
+  `ImportADIF.cfm` POST if enabled (Settings → Web Logbooks → eQSL).
+  Includes a Test Credentials button.
+- **Generic UDP ADIF listener** — port 52001 (v1 default) auto-imports
+  ADIF records broadcast by VarAC / N1MM / Logger32 / DXKeeper. Enable
+  in Settings → ADIF File Monitor.
+- **Log-entry mode arc** — the LogEntry panel now has General / POTA /
+  SAT tabs (matching v1 SDRLogger+).
+  - **General** — mode-switcher + v1.x-style field layout.
+  - **POTA** — activating-park chip, P2P park ref field,
+    `my_pota_ref` / `pota_ref` tagged in AdifExtra.
+  - **SAT** — bespoke fields for satellite name, uplink/downlink
+    freq + mode, worked-station grid. Auto-populates from the S.A.T.
+    controller when it's tracking a pass.
+
+### Fixes
+- **Log History stats** — Countries + Grids now count correctly on
+  imported logbooks (was counting by DXCC id, which was null on v1
+  ADIF exports; now counts distinct Country name).
+- **Log History Remarks column** — the empty column between Country
+  and the edit/delete buttons now shows the QSO's Remarks / Comment.
+- **Band case normalization in stats** — mixed-case bands ("40m" vs
+  "40M") from different ADIF sources now collapse into one bucket.
+- **SAT panel v1 parity** — added missing rows (AZ / EL, Max EL,
+  Range, Time to LOS / AOS in, Elapsed) and a proper Transponder
+  subsection. Text brightened from washed-out dark-300/400 to
+  readable dark-100/200. Pass Log always renders its header.
+
+### Settings
+- **HamQTH Test Credentials button** — parity with the QRZ tab.
+- **Weather alert banner** now renders at the top of the app
+  (was pinned at the bottom above the status bar).
+
+## Session notes
+
+Each session's work is grouped chronologically above.
+For fine-grained commit history, see `git log` on the `v2-alpha` branch.
