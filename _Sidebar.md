@@ -9,6 +9,7 @@
 **Get started**
 - 🚀 [Quick Start](Quick-Start)
 - 💾 [Installation](Installation)
+- 💻 [PC Requirements](PC-Requirements)
 
 **Reference**
 - 📻 [Supported Radios](Supported-Radios)

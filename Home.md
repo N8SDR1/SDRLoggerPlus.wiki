@@ -22,7 +22,7 @@
 > Windows **NSIS installer**, macOS **DMG**, or Linux **AppImage** — grab the one for your OS, run it, then set your callsign under **Settings → Station**.
 
 **New here? Start with one of these:**
-🚀 **[Quick Start](Quick-Start)**  ·  💾 **[Installation](Installation)**  ·  📻 **[Supported Radios](Supported-Radios)**  ·  ✅ **[Feature Status](Feature-Status)**
+🚀 **[Quick Start](Quick-Start)**  ·  💾 **[Installation](Installation)**  ·  💻 **[PC Requirements](PC-Requirements)**  ·  📻 **[Supported Radios](Supported-Radios)**  ·  ✅ **[Feature Status](Feature-Status)**
 
 ---
 
@@ -78,6 +78,8 @@ automatically from the shared signal meter.
 Turn it on in Lyra: **Settings → Network → TCI server → "SDRLogger+ Combo"**. SDRLogger+ shows
 a `● Lyra Combo` badge while linked.
 
+**[Full details on the Lyra Combo Link →](Lyra-Combo-Link)**  ·  Lyra: 🌐 [landing page](https://n8sdr1.github.io/Lyra-SDR-cpp/) · 📦 [GitHub](https://github.com/N8SDR1/Lyra-SDR-cpp)
+
 ## AI talk points — free & local options
 
 Focus a callsign and SDRLoggerPlus can generate friendly conversation starters from their QRZ
@@ -93,6 +95,7 @@ walkthrough.
 
 - 🚀 **[Quick Start](Quick-Start)** — installed to your first logged QSO in a few minutes.
 - 💾 **[Installation](Installation)** — Windows / macOS / Linux, step by step.
+- 💻 **[PC Requirements](PC-Requirements)** — CPU / GPU / resolution for the best experience.
 - 📻 **[Supported Radios](Supported-Radios)** — TCI, Hamlib, flrig.
 - ✅ **[Feature Status](Feature-Status)** — the full feature checklist.
 - 📖 **In-app Help Guide** — the full manual is built into the app: **About → Help**.

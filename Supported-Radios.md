@@ -18,7 +18,8 @@ reads frequency / band / mode live and (where the link supports it) tunes the ra
 **TCI** (Transceiver Control Interface) works with **Lyra**, **Thetis**, and **SunSDR /
 ExpertSDR3**. Beyond tuning and reading the rig, TCI also drives the **panadapter**
 (spectrum + waterfall) and the **S-meter**, and it's the connection the
-**[Lyra Combo Link](Lyra-Combo-Link)** rides.
+**[Lyra Combo Link](Lyra-Combo-Link)** rides. New to Lyra? See the
+**[Lyra landing page ↗](https://n8sdr1.github.io/Lyra-SDR-cpp/)**.
 
 Add a TCI rig from the **Rig** panel → enter host + port (Thetis / Lyra expose the TCI
 server port under their own Setup → CAT/TCI). SDRLoggerPlus **checks the connection before
