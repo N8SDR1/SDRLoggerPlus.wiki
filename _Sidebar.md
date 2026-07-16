@@ -14,6 +14,7 @@
 **Reference**
 - 📻 [Supported Radios](Supported-Radios)
 - ✅ [Feature Status](Feature-Status)
+- 📶 [Digital Modes — FT8 / FT4](Digital-Modes)
 - ⭐ [The Lyra Combo Link](Lyra-Combo-Link)
 - ❓ [Troubleshooting](Troubleshooting)
 - 📝 [Changelog](Changelog)

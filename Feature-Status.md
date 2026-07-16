@@ -37,6 +37,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 - ✅ Spot **filters** — age, capacity, band/mode, Track-Rig, status colours (new DXCC / new band / worked)
 - ✅ Click a spot to tune + prefill the log; push spots to a TCI panadapter as click-to-tune markers
 - ✅ **DXpeditions** panel (NG3K) and the **Hot List** watchlist with hot-spot highlighting + voice
+- ✅ **DX Coach** — ranks live spots by your award needs (DXCC / WAS / zones) with a coarse propagation + gray-line read, band-class filters, and optional voice nudges
 
 ## Maps & visualization
 
@@ -49,10 +50,18 @@ Linux**. The full operator's manual is built into the app under **About → Help
 - ✅ Worked vs. confirmed, filterable by band / continent
 - ✅ Propagation panel — HF band conditions as a 24-hour heatmap
 
+## Digital modes — FT8 / FT4
+
+- ✅ **[Digital Decodes](Digital-Modes)** panel — live FT8 / FT4 stream from **WSJT-X / JTDX / MSHV** over UDP, each decode coloured by need (new DXCC / band / zone / grid), with Needed-only + CQ-only filters and **double-click-to-answer** (WSJT-X / JTDX)
+- ✅ **Digital Decode Alerts** — geo-scoped rules (need × region × band/mode) that sound / speak / pop only for what you're chasing; quick-add presets; shared Voice
+- ✅ **Grid Tracker** map — worked (green) / needed (red) / live (cyan) Maidenhead grids, country outlines, pan-zoom, VUCC progress, **Follow Digital Decodes**
+- ✅ **Live log-entry populate** — DX-Call change fills Log Entry, fires callbook lookup, and drops the station on the map; completed FT8 QSO auto-logs
+
 ## Digital & online services
 
 - ✅ **WSJT-X / JTDX** auto-logging over UDP — **two independent sources** (run two decoders at once)
 - ✅ **LoTW** (via TQSL), **Club Log**, **HRDLog**, **eQSL**, **QRZ Logbook** uploads
+- ✅ **Confirmations ingest** — LoTW / eQSL / QRZ merge into your log with a QSL column (L / E / Q / C), one-click downloads, and background auto-sync
 - ✅ **PSK Reporter** integration
 
 ## POTA & satellite

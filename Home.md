@@ -60,6 +60,7 @@ More than one can run at once. Full detail on **[Supported Radios](Supported-Rad
 ✅ Real-time **DX cluster** (up to 4), RBN band-openings, SpotHole, Hot List with voice ·
 ✅ Interactive **2D map** and **3D globe** with beam headings · ✅ **Panadapter** + meters
 (TCI) · ✅ Awards for **DXCC, WAS, WAZ, WPX, WAC, 5-band, VUCC, POTA, IOTA** ·
+✅ **FT8 / FT4** decode monitoring, **Digital Decode Alerts** + **Grid Tracker** ·
 ✅ **WSJT-X / JTDX** auto-log (two sources), **LoTW / Club Log / HRDLog / PSK Reporter** ·
 ✅ **POTA** + **satellite** modes · ✅ **weather alerts** · ✅ **AI talk points** (free /
 local providers) · ✅ the **Lyra Combo Link**.
@@ -80,6 +81,18 @@ a `● Lyra Combo` badge while linked.
 
 **[Full details on the Lyra Combo Link →](Lyra-Combo-Link)**  ·  Lyra: 🌐 [landing page](https://n8sdr1.github.io/Lyra-SDR-cpp/) · 📦 [GitHub](https://github.com/N8SDR1/Lyra-SDR-cpp)
 
+## 📶 FT8 / FT4 — decodes, alerts & grid tracking
+
+*New in **v2.3.0 "Vega+"**.* Native digital-mode tools that read the live decode stream
+from **WSJT-X / JTDX / MSHV** — no JTAlert or GridTracker alongside. The **Digital Decodes**
+panel colours every decode by what it would give you (new DXCC / band / zone / grid) with
+Needed-only and CQ-only filters, and **double-click answers a CQ**. **Digital Decode Alerts**
+sound / speak / pop only for geo-scoped award needs (*"needed grids, North America, 20m"*).
+The **Grid Tracker** map fills in worked (green), needed (red), and live (cyan) grids as you
+operate. Your DX Call flows straight into the Log Entry, callbook lookup, and map.
+
+**[Full details on Digital Modes →](Digital-Modes)**
+
 ## AI talk points — free & local options
 
 Focus a callsign and SDRLoggerPlus can generate friendly conversation starters from their QRZ
@@ -97,6 +110,7 @@ walkthrough.
 - 💾 **[Installation](Installation)** — Windows / macOS / Linux, step by step.
 - 💻 **[PC Requirements](PC-Requirements)** — CPU / GPU / resolution for the best experience.
 - 📻 **[Supported Radios](Supported-Radios)** — TCI, Hamlib, flrig.
+- 📶 **[Digital Modes — FT8 / FT4](Digital-Modes)** — decodes, alerts & grid tracking.
 - ✅ **[Feature Status](Feature-Status)** — the full feature checklist.
 - 📖 **In-app Help Guide** — the full manual is built into the app: **About → Help**.
 - ❓ **[Troubleshooting](Troubleshooting)**
