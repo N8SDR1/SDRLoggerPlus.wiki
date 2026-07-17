@@ -21,6 +21,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 - ✅ **Hamlib** universal CAT (bundled) and **flrig** bridge
 - ✅ TCI rig setup with a **pre-add connection check** and **Edit** for saved rigs
 - ✅ Auto-reconnect + reconnect-last-radio-on-startup
+- ✅ **Status-bar rig switcher** — bottom-right pill: left-click to switch/connect any configured rig, right-click (or "Add / manage radios") to open the Rig panel
 - ✅ **[Lyra Combo Link](Lyra-Combo-Link)** — deep two-way integration with Lyra over TCI
 
 ## Panadapter & meters (TCI)
@@ -43,6 +44,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 
 - ✅ Interactive **2D map** and a **3D globe** with great-circle beam headings to the focused DX
 - ✅ Globe overlays — spots + arcs, lightning, POTA parks, satellite tracks/footprints, day/night terminator, gray line, aurora, PSK-Reporter coverage, QRZ photos
+- ✅ **"Heard Me" signal-path layers** (globe + 2D map) — PSK Reporter (digital) + RBN skimmer (CW/RTTY) arcs to every receiver that recently spotted you; band-follows-rig or All-bands, per-layer look-back windows, clickable RX reports (freq / mode / SNR / age)
 
 ## Awards & statistics
 
@@ -54,6 +56,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 
 - ✅ **[Digital Decodes](Digital-Modes)** panel — live FT8 / FT4 stream from **WSJT-X / JTDX / MSHV** over UDP, each decode coloured by need (new DXCC / band / zone / grid), with Needed-only + CQ-only filters and **double-click-to-answer** (WSJT-X / JTDX)
 - ✅ **Digital Decode Alerts** — geo-scoped rules (need × region × band/mode) that sound / speak / pop only for what you're chasing; quick-add presets; shared Voice
+- ✅ **Match Alerts** decode filter — narrow the Digital Decodes list to just the decodes matching your enabled alert rules (region scope finally filters the list, not only the alerts)
 - ✅ **Grid Tracker** map — worked (green) / needed (red) / live (cyan) Maidenhead grids, country outlines, pan-zoom, VUCC progress, **Follow Digital Decodes**
 - ✅ **Live log-entry populate** — DX-Call change fills Log Entry, fires callbook lookup, and drops the station on the map; completed FT8 QSO auto-logs
 

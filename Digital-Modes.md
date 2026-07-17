@@ -37,6 +37,9 @@ Filter the flood down to what matters:
 
 - **Needed only** — hide anything you've already worked on this band.
 - **CQ only** — show only stations calling CQ (someone you can actually answer).
+- **Match Alerts** — show only decodes that match your enabled [Digital Decode
+  Alert](#-digital-decode-alerts) rules, so a *"needed grids, North America"* rule
+  narrows the **list** too, not just the alerts. (Disabled until you have a rule.)
 
 **Double-click a decode** and SDRLoggerPlus tells your decoder to answer that CQ — the
 reply is sent straight back over UDP (WSJT-X / JTDX with *Accept UDP requests* on). Your
