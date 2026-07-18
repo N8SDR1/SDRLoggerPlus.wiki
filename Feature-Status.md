@@ -87,7 +87,8 @@ Linux**. The full operator's manual is built into the app under **About → Help
 ## Workspace, units & backup
 
 - ✅ **Imperial / Metric master unit toggle** (distance, satellite, wind, temperature, lightning)
-- ✅ Themes, compact mode, and up to **3 saved layout presets**
+- ✅ Themes and up to **3 saved layout presets**
+- ✅ **UI Scale** — whole-app zoom (View menu / Ctrl +/−/0, desktop) + per-panel scale stepper, down-only 70–100% for smaller / high-density displays
 - ✅ **Scheduled backups** (daily / weekly / on-exit) + **Export / Import all settings**
 - ✅ Built-in **auto-updater** — offers new releases and installs in place
 
