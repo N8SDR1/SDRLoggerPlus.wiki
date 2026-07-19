@@ -62,6 +62,7 @@ More than one can run at once. Full detail on **[Supported Radios](Supported-Rad
 (TCI) · ✅ Awards for **DXCC, WAS, WAZ, WPX, WAC, 5-band, VUCC, POTA, IOTA** ·
 ✅ **FT8 / FT4** decode monitoring, **Digital Decode Alerts** + **Grid Tracker** ·
 ✅ **WSJT-X / JTDX** auto-log (two sources), **LoTW / Club Log / HRDLog / PSK Reporter** ·
+✅ **Contest suite** — rule-aware ARRL / CQ contest logging with live dupe/score ·
 ✅ **POTA** + **satellite** modes · ✅ **weather alerts** · ✅ **AI talk points** (free /
 local providers) · ✅ the **Lyra Combo Link**.
 
@@ -93,6 +94,18 @@ operate. Your DX Call flows straight into the Log Entry, callbook lookup, and ma
 
 **[Full details on Digital Modes →](Digital-Modes)**
 
+## 🏆 Contesting — the contest suite
+
+*New in **v2.6.0 "Vega+"**.* A rule-aware contest logger built in, for the **ARRL and CQ
+majors** (CQ WW / WPX / 160 / RTTY, ARRL DX / Sweepstakes / 10 m / 160 m / RTTY Roundup /
+Field Day, NAQP, NA Sprint and more). Pick a contest and it drives the **exchange fields**
+(per contest *and* per worked station), **live dupe** flagging, **serials**, **multipliers**
+and a **running score** — with **Contest Entry**, **Score**, **Multipliers** and **Bandmap**
+panels, plus a one-click **Contest** starter layout. Built-ins are read-only; clone one to
+customise. Export **Cabrillo** when you're done.
+
+**[Full details on Contesting →](Contesting)**
+
 ## AI talk points — free & local options
 
 Focus a callsign and SDRLoggerPlus can generate friendly conversation starters from their QRZ
@@ -111,6 +124,7 @@ walkthrough.
 - 💻 **[PC Requirements](PC-Requirements)** — CPU / GPU / resolution for the best experience.
 - 📻 **[Supported Radios](Supported-Radios)** — TCI, Hamlib, flrig.
 - 📶 **[Digital Modes — FT8 / FT4](Digital-Modes)** — decodes, alerts & grid tracking.
+- 🏆 **[Contesting](Contesting)** — the rule-aware contest suite.
 - ✅ **[Feature Status](Feature-Status)** — the full feature checklist.
 - 📖 **In-app Help Guide** — the full manual is built into the app: **About → Help**.
 - ❓ **[Troubleshooting](Troubleshooting)**
