@@ -3,6 +3,40 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-19 — v2.6.0 "Vega+" 🌟
+
+Contest release: a rule-aware contest logger for the ARRL & CQ majors, plus a
+serious frequency-unit fix and several logging correctness fixes.
+
+### New
+- **Contest suite** — data-driven contest logging for the ARRL / CQ majors
+  (CQ WW / WPX / 160 / RTTY, ARRL DX / Sweepstakes / 10 m / 160 m / RTTY Roundup /
+  Field Day, NAQP, NA Sprint and more). **Contest Entry** window (per-contest &
+  per-worked-station exchange, live dupe flagging, running score, serials,
+  quick-edit / delete with logbook sync); standalone **Contest Score** and
+  **Multipliers** panels; a dupe/mult-coloured **Bandmap**; power-class score
+  multiplier; in-session config, role override, resume-session guard. Built-ins
+  are read-only (clone to customise).
+- **Starter layouts** — a desktop **View → Layouts** menu with five ready-made
+  workspaces (General, Contest, POTA, Satellite, Digital) + save / apply / reset.
+- **Rig setup moved to Settings → Station** — the standalone Rig panel is gone.
+- **Status-bar Mute** — silences all spoken announcements (cuts off mid-sentence).
+- **Log Entry auto-fill** — QTH (city + state) and a new **Grid** box fill from the
+  callbook; WSJT-X auto-logged QSOs get callbook gap-fill.
+- **Combo: auto "+dB over S9"** — RST-Rcvd's over-S9 field fills from the meter.
+
+### Fixed
+- **QSO frequency unit (1000×)** — ClubLog / eQSL / HRDLog uploads sent FREQ 1000×
+  too high; frequency is now canonical **kHz** end-to-end (forms still show MHz).
+- **Edit-a-QSO date shift** — editing could move a contact a day; now done in UTC.
+- **Contest QSO export time** — contest QSOs exported `TIME_ON=000000`; real time
+  is now kept.
+- **Settings numeric inputs** — commit on blur / Enter (clamped) instead of every
+  keystroke, so an interrupted edit can't strand a bad value.
+- **Contest rule corrections** — ARRL Digital drops RTTY; CQ WW VHF adds FM; Stew
+  Perry's bogus grid multiplier removed. (Band-weighted / distance scoring for a
+  few contests is a tracked known gap.)
+
 ## 2026-07-18 — v2.5.0 "Vega+" 🌟
 
 Fit-more-on-screen release: scale the UI to your display, plus two logging fixes.

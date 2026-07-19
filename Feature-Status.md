@@ -7,8 +7,9 @@ Linux**. The full operator's manual is built into the app under **About → Help
 
 ## Logging
 
-- ✅ Dockable, drag-and-drop **panel layout** with saved named workspaces
-- ✅ Quick **Log Entry** with live callsign lookup; General / **POTA** / **SAT** modes
+- ✅ Dockable, drag-and-drop **panel layout** with saved named workspaces, plus a **View → Layouts** menu of five starter layouts (General, Contest, POTA, Satellite, Digital)
+- ✅ Quick **Log Entry** with live callsign lookup + QTH / **Grid** auto-fill; General / **POTA** / **SAT** modes
+- ✅ **Contest suite** — data-driven contest logging for the ARRL / CQ majors (CQ WW / WPX / 160 / RTTY, ARRL DX / Sweepstakes / 10 m / 160 m / RTTY Roundup / Field Day, NAQP, NA Sprint …): **Contest Entry** (rule-aware exchange, live dupe + score, serials, quick-edit / delete), standalone **Score** + **Multipliers** panels, dupe/mult **Bandmap**, power-class multiplier, clone-to-customise
 - ✅ Full searchable **logbook / history** with filtering
 - ✅ **ADIF import & export**, plus an **ADIF file monitor** that auto-imports new QSOs from other programs (VarAC, MSHV, …) — Browse to the files or paste their paths
 - ✅ **QRZ.com** profile lookups and callsign images
@@ -19,9 +20,9 @@ Linux**. The full operator's manual is built into the app under **About → Help
 
 - ✅ **TCI** (Lyra / Thetis / SunSDR) with **panadapter** and meters
 - ✅ **Hamlib** universal CAT (bundled) and **flrig** bridge
-- ✅ TCI rig setup with a **pre-add connection check** and **Edit** for saved rigs
+- ✅ Rig setup in **Settings → Station** (a **pre-add connection check** + **Edit** for saved rigs)
 - ✅ Auto-reconnect + reconnect-last-radio-on-startup
-- ✅ **Status-bar rig switcher** — bottom-right pill: left-click to switch/connect any configured rig, right-click (or "Add / manage radios") to open the Rig panel
+- ✅ **Status-bar rig switcher** — bottom-right pill: left-click to switch/connect any configured rig, right-click (or "Add / manage radios") to open Station settings
 - ✅ **[Lyra Combo Link](Lyra-Combo-Link)** — deep two-way integration with Lyra over TCI
 
 ## Panadapter & meters (TCI)
@@ -81,7 +82,8 @@ Linux**. The full operator's manual is built into the app under **About → Help
 
 - ✅ **AI talk points** — conversation starters from QRZ + QSO history
 - ✅ Bring-your-own provider via a Base-URL field: **Ollama** (local, no key), **Groq**, **OpenRouter**, OpenAI, Anthropic, or Custom
-- ✅ **Contest** logging panel
+- ✅ **Contest suite** (see Logging) — rule-aware entry, scoring, multipliers, bandmap
+- ✅ **Status-bar mute** for all spoken announcements
 - ✅ **Rotator** control — `rotctld` and ARCO (GS-232A over TCP)
 
 ## Workspace, units & backup
