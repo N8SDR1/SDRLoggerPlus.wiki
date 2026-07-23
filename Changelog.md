@@ -3,6 +3,25 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-23 — v2.8.1 "Rigel" 📡
+
+The **stable 2.8 release** — three digital-logging fixes, plus the v2.8.0 rig engine
+promoted to stable. **Native FlexRadio 6000 ships as experimental** (verification in
+progress; inactive unless you own a Flex).
+
+### Fixed (thanks YO8RFS)
+- **JTDX logged QSOs weren't saved** — JTDX's shorter "QSO logged" UDP packet made the
+  parser drop the whole message; JTDX now logs (MSHV / ADIF monitor were unaffected).
+- **Imported QSOs wouldn't upload to QRZ** — ADIF-monitor/imported contacts were
+  marked "already synced," so QRZ upload skipped them. Imports are now not-synced and
+  upload normally ("mark as synced" stays for importing a QRZ export).
+- **Imported QSOs didn't appear until Reload** — monitor imports now refresh the
+  logbook/summary/grid live.
+
+### Promoted to stable from v2.8.0
+Unified rig engine · 🧪 experimental FlexRadio 6000 · S.A.T. rig-control lock +
+auto-switch · flrig active-rig hand-off & frequency-follow fixes.
+
 ## 2026-07-23 — v2.8.0 "Rigel" 📡 (pre-release · Flex test)
 
 A rebuilt rig-control engine, **native FlexRadio 6000 support**, and satellite +
