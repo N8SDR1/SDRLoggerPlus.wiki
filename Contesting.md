@@ -28,7 +28,7 @@ own (user contests live under `%APPDATA%\SDRLoggerPlus\contests\`).
   **serial numbers**, and quick **edit / delete** of a logged QSO that stays in sync with
   your main logbook. Open it from the **Contest** tab in Log Entry.
 - **Contest Score** — a standalone running-score readout (QSOs, points, multipliers, rate).
-- **Multipliers** — the needed-multiplier universe: what you've worked and what's still open.
+- **Multipliers** — the needed-multiplier universe: what you've worked and what's still open, with a *worked / total* count for fixed universes (CQ zones, states/provinces, ARRL/RAC sections).
 - **Bandmap** — cluster spots coloured by **dupe** / **new-multiplier** for the running contest.
 
 A one-click **Contest** starter layout (View → Layouts) drops all of these into place.
@@ -42,7 +42,9 @@ A one-click **Contest** starter layout (View → Layouts) drops all of these int
 - **Operating role** — W/VE vs DX, or in-state vs out-of-state for state QSO parties;
   overridable per session.
 - **Live dupe + score** — every QSO is checked against the running log and scored as you go.
-- **Power class** sets the final-score multiplier where the rules use one (e.g. Field Day QRP ×5).
+- **Power class** sets the final-score multiplier where the rules use one (Field Day QRP ×5,
+  Winter Field Day QRP ×4 / Low ×2, Stew Perry, …); Winter Field Day also has a
+  **bonus-points** box for its self-declared objectives.
 - **Resume guard** — reopening mid-contest offers to resume the session rather than start over.
 - **Export** — write a **Cabrillo** log for submission.
 
@@ -60,12 +62,22 @@ A one-click **Contest** starter layout (View → Layouts) drops all of these int
 
 ## Scoring accuracy
 
-Exchanges, dupe rules, serials, and **multipliers** are correct across the catalog, and QSO
-points are exact for the well-known contests. A few contests use **band-weighted** points
-(CQ WPX low bands, VHF) or **distance-based** points (Stew Perry, ARRL Digital) that the
-current scoring model doesn't fully express yet — tracked as a
-[known-gaps issue](https://github.com/N8SDR1/SDRLoggerPlus/issues/23). Logging and exports
-are unaffected; it's only the *live score* for those specific contests that's approximate.
+Exchanges, dupe rules, serials, multipliers **and live scoring** are correct across the
+catalog. As of **v2.7.0** the scoring engine expresses every rule the built-in contests
+need, including:
+
+- **Band-weighted** points — CQ WPX low bands (×2), CQ WW / ARRL VHF per-band values.
+- **Distance-based** points — Stew Perry and ARRL International Digital (1 + 1 per 500 km),
+  with Stew Perry's own-power multiplier.
+- **North-America exception** — CQ WW / WPX NA↔NA scoring.
+- **Per-mode multipliers** — ARRL 10 m counts a multiplier once per mode (phone and CW).
+- **ARRL 160 m** any-DX = 5, **10-10** member points, and **Winter Field Day** (power
+  multiplier, one mult per mode per band, and self-declared objective bonuses).
+
+The [tracking issue](https://github.com/N8SDR1/SDRLoggerPlus/issues/23) for these gaps is
+now closed. Built-in section rosters (ARRL/RAC) drive the Multipliers panel's *worked /
+total* display; the roster is verified against the current ARRL Contest Multipliers List
+and should be re-checked each season, as ARRL revises it.
 
 ---
 

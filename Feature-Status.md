@@ -9,7 +9,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 
 - ✅ Dockable, drag-and-drop **panel layout** with saved named workspaces, plus a **View → Layouts** menu of five starter layouts (General, Contest, POTA, Satellite, Digital)
 - ✅ Quick **Log Entry** with live callsign lookup + QTH / **Grid** auto-fill; General / **POTA** / **SAT** modes
-- ✅ **Contest suite** — data-driven contest logging for the ARRL / CQ majors (CQ WW / WPX / 160 / RTTY, ARRL DX / Sweepstakes / 10 m / 160 m / RTTY Roundup / Field Day, NAQP, NA Sprint …): **Contest Entry** (rule-aware exchange, live dupe + score, serials, quick-edit / delete), standalone **Score** + **Multipliers** panels, dupe/mult **Bandmap**, power-class multiplier, clone-to-customise
+- ✅ **Contest suite** — data-driven contest logging for the ARRL / CQ majors (CQ WW / WPX / 160 / RTTY, ARRL DX / Sweepstakes / 10 m / 160 m / RTTY Roundup / Field Day, **Winter Field Day**, NAQP, NA Sprint …): **Contest Entry** (rule-aware exchange, live dupe + score, serials, quick-edit / delete), standalone **Score** + **Multipliers** panels (with ARRL/RAC **section** worked/total), dupe/mult **Bandmap**, power-class + objective-bonus multipliers, clone-to-customise. **Scoring is exact across the catalog** — band-weighted, distance-based, NA-exception, and per-mode rules all included
 - ✅ Full searchable **logbook / history** with filtering
 - ✅ **ADIF import & export**, plus an **ADIF file monitor** that auto-imports new QSOs from other programs (VarAC, MSHV, …) — Browse to the files or paste their paths
 - ✅ **QRZ.com** profile lookups and callsign images
@@ -71,7 +71,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 ## POTA & satellite
 
 - ✅ **POTA** activation mode + self-spot; **POTA Activators** panel with cluster-style filters (Follow-rig, Band, Mode, Region, search)
-- ✅ **Satellite** mode with **CSN S.A.T.** controller integration and satellite tracking
+- ✅ **Satellite** mode with **CSN S.A.T.** controller integration — auto-fills satellite, band, and up/downlink freq & mode; the S.A.T. panel shows the live pass (az/el, range, altitude, footprint, Doppler up/down, sub-point, signal) in **miles and km**, follows the live Doppler-corrected frequency but **logs the nominal** transponder frequency
 
 ## Station weather
 
