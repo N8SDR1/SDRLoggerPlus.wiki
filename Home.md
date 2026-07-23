@@ -51,6 +51,7 @@ already use.
 | **TCI** — Lyra / Thetis / SunSDR | Tune + read, and drives the **panadapter** + S-meter. The richest link, and what the Lyra Combo rides. |
 | **Hamlib** (Icom / Yaesu / Kenwood / …) | Universal CAT via `rigctld`. Tune + read; no panadapter. |
 | **flrig** | XML-RPC bridge to flrig's rig database. Tune + read; no panadapter. |
+| **FlexRadio** 🧪 | Native FlexRadio 6000-series (SmartSDR), **auto-discovered** on the LAN — connects alongside SmartSDR. Tune + read. *New, in testing (not yet hardware-verified).* |
 
 More than one can run at once. Full detail on **[Supported Radios](Supported-Radios)**.
 
@@ -122,7 +123,7 @@ walkthrough.
 - 🚀 **[Quick Start](Quick-Start)** — installed to your first logged QSO in a few minutes.
 - 💾 **[Installation](Installation)** — Windows / macOS / Linux, step by step.
 - 💻 **[PC Requirements](PC-Requirements)** — CPU / GPU / resolution for the best experience.
-- 📻 **[Supported Radios](Supported-Radios)** — TCI, Hamlib, flrig.
+- 📻 **[Supported Radios](Supported-Radios)** — TCI, Hamlib, flrig, FlexRadio.
 - 📶 **[Digital Modes — FT8 / FT4](Digital-Modes)** — decodes, alerts & grid tracking.
 - 🏆 **[Contesting](Contesting)** — the rule-aware contest suite.
 - ✅ **[Feature Status](Feature-Status)** — the full feature checklist.
