@@ -3,6 +3,32 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-23 — v2.8.0 "Rigel" 📡 (pre-release · Flex test)
+
+A rebuilt rig-control engine, **native FlexRadio 6000 support**, and satellite +
+flrig refinements. FlexRadio is new and **not yet bench-verified against hardware** —
+this build is a pre-release for Flex owners to test.
+
+### New
+- **Native FlexRadio 6000 (SmartSDR) support** — Flex radios are **auto-discovered**
+  on your LAN and appear in **Settings → Station → Radio Type → FlexRadio**. Connects
+  to the radio's control API **alongside SmartSDR**, follows the active slice, tunes
+  frequency/mode. ⚠ **Unverified on hardware** — please report issues.
+- **Unified rig engine** — TCI, Hamlib, flrig and FlexRadio now run through one
+  internal backend abstraction (no behaviour change to existing rigs).
+- **S.A.T. takes the radio during a pass** — while the CSN S.A.T. controller is
+  actively tracking, SDRLogger+ **pauses its own rig control** (🛰 badge, greyed
+  Band/Mode) and only reads freq/mode from the controller; control resumes when the
+  pass ends. Activating the controller auto-switches the Log Entry to **SAT** mode;
+  deactivating returns it to **General**.
+
+### Fixed
+- **flrig: active rig surfaced** — when the selected rig disconnects, SDRLogger+ hands
+  off to another live rig app-wide, so the status bar + Log Entry follow-gate track it.
+- **flrig: frequency follows band changes** — flrig now broadcasts its new state after
+  an app-initiated tune, so Follow-Radio stays in sync.
+- **"Supported TCI radio"** wording on the Meters/Panadapter no-data hints.
+
 ## 2026-07-23 — v2.7.0 "Vega" 🛰️
 
 Contest scoring is now exact across the entire catalog, a big Satellite-panel

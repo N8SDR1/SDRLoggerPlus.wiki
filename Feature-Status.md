@@ -20,6 +20,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 
 - ✅ **TCI** (Lyra / Thetis / SunSDR) with **panadapter** and meters
 - ✅ **Hamlib** universal CAT (bundled) and **flrig** bridge
+- 🧪 **Native FlexRadio 6000** (SmartSDR) — auto-discovered on the LAN, connects alongside SmartSDR, follows the active slice (new, hardware-verification in progress)
 - ✅ Rig setup in **Settings → Station** (a **pre-add connection check** + **Edit** for saved rigs)
 - ✅ Auto-reconnect + reconnect-last-radio-on-startup
 - ✅ **Status-bar rig switcher** — bottom-right pill: left-click to switch/connect any configured rig, right-click (or "Add / manage radios") to open Station settings
@@ -71,7 +72,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 ## POTA & satellite
 
 - ✅ **POTA** activation mode + self-spot; **POTA Activators** panel with cluster-style filters (Follow-rig, Band, Mode, Region, search)
-- ✅ **Satellite** mode with **CSN S.A.T.** controller integration — auto-fills satellite, band, and up/downlink freq & mode; the S.A.T. panel shows the live pass (az/el, range, altitude, footprint, Doppler up/down, sub-point, signal) in **miles and km**, follows the live Doppler-corrected frequency but **logs the nominal** transponder frequency
+- ✅ **Satellite** mode with **CSN S.A.T.** controller integration — auto-fills satellite, band, and up/downlink freq & mode; the S.A.T. panel shows the live pass (az/el, range, altitude, footprint, Doppler up/down, sub-point, signal) in **miles and km**, follows the live Doppler-corrected frequency but **logs the nominal** transponder frequency. **During a pass the controller owns the radio** — SDRLogger+ pauses its own rig control (badge + greyed Band/Mode) and auto-switches the Log Entry to SAT mode, back to General after
 
 ## Station weather
 
