@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Common issues and fixes. If you're stuck, **[open an issue](https://github.com/N8SDR1/SDRLoggerPlus/issues)**.
+Common issues and fixes. If you're stuck, ask on **[Discord](https://discord.gg/r3Cuj5NA9p)** or **[open an issue](https://github.com/N8SDR1/SDRLoggerPlus/issues)**.
 
 ## A TCI radio won't connect
 

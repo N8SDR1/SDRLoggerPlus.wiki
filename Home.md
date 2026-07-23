@@ -133,6 +133,7 @@ walkthrough.
 ## Links
 
 - **[Releases](https://github.com/N8SDR1/SDRLoggerPlus/releases)** — installers + release notes
+- 💬 **[Discord](https://discord.gg/r3Cuj5NA9p)** — community help & support chat
 - **[Report a bug / request a feature](https://github.com/N8SDR1/SDRLoggerPlus/issues)**
 - **[README](https://github.com/N8SDR1/SDRLoggerPlus/blob/v2-alpha/README.md)** — features + build from source
 - **[Landing page](https://n8sdr1.github.io/SDRLoggerPlus/)** · **[Changelog](Changelog)**
