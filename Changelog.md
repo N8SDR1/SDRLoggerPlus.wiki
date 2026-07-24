@@ -20,6 +20,8 @@ fault testers reported is fixed.
   the radio* that has to agree — Icom CI-V baud, Yaesu CAT RATE.
 - **Serial ports say what they are** — *"COM3 — Silicon Labs CP210x USB to UART Bridge"*, real
   USB above virtual ports, and **Bluetooth** rigs (IC-705 and similar) labelled as such.
+  *(Bluetooth CAT itself is 🧪 unconfirmed — the port appears and is selectable, but on our test
+  the radio refused the serial connection. See [Supported Radios](Supported-Radios).)*
 
 ### Fixed
 - **FlexRadio wasn't detected after the first run** — a Flex announces itself about a second

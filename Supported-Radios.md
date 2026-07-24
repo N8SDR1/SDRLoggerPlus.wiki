@@ -65,8 +65,17 @@ exactly like a dead cable. If the first doesn't answer, try the other.
 
 ### Bluetooth and Wi-Fi radios (IC-705 and similar)
 
-**Bluetooth works today.** Pair the radio in Windows first; its CAT link then appears in the
-port list labelled *Bluetooth*, and you pick it exactly as you would a USB port.
+**Bluetooth 🧪 — our side works, the radio's side is unconfirmed.** Pair the radio in Windows
+and its serial port appears in the list labelled *Bluetooth*, ready to pick like any USB port.
+Whether the radio then **accepts** the connection is up to the radio.
+
+> On our one test, an IC-705 paired cleanly, Windows created the outgoing serial port bound to
+> the radio, and the radio attached its **audio** profiles (Hands-Free, Headset Audio Gateway) —
+> but refused the **serial** one. Opening the port failed with *"the remote system is not
+> available"* at every baud rate, and identically from a bare `SerialPort.Open()` with
+> SDRLoggerPlus not running at all — so this is the radio declining the data connection, not a
+> logger or Hamlib problem. If your radio behaves differently, please
+> [tell us](https://github.com/N8SDR1/SDRLoggerPlus/issues) — we'd like to mark this confirmed.
 
 **Wi-Fi is different.** Icom's network control uses their own RS-BA1 protocol rather than CAT
 over a serial link, so it isn't something SDRLoggerPlus drives directly. To work over Wi-Fi,
