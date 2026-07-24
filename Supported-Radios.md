@@ -69,12 +69,13 @@ exactly like a dead cable. If the first doesn't answer, try the other.
 and its serial port appears in the list labelled *Bluetooth*, ready to pick like any USB port.
 Whether the radio then **accepts** the connection is up to the radio.
 
-> On our one test, an IC-705 paired cleanly, Windows created the outgoing serial port bound to
-> the radio, and the radio attached its **audio** profiles (Hands-Free, Headset Audio Gateway) —
-> but refused the **serial** one. Opening the port failed with *"the remote system is not
-> available"* at every baud rate, and identically from a bare `SerialPort.Open()` with
-> SDRLoggerPlus not running at all — so this is the radio declining the data connection, not a
-> logger or Hamlib problem. If your radio behaves differently, please
+> On our one test, an IC-705 paired cleanly and Windows created the outgoing serial port bound
+> to the radio — but opening that port failed with *"the remote system is not available"*. That
+> held at every baud rate, with the radio registered as a **data** device, with USB unplugged,
+> on a registry verified free of duplicate COM registrations, and identically from a bare
+> `SerialPort.Open()` with SDRLoggerPlus not running at all. So the radio is not accepting the
+> serial connection; it is not a logger or Hamlib problem. We don't know *why* the radio
+> declines it. If yours behaves differently, please
 > [tell us](https://github.com/N8SDR1/SDRLoggerPlus/issues) — we'd like to mark this confirmed.
 
 **Wi-Fi is different.** Icom's network control uses their own RS-BA1 protocol rather than CAT

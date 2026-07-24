@@ -22,11 +22,12 @@ Common issues and fixes. If you're stuck, ask on **[Discord](https://discord.gg/
   download or a `rigctld` daemon. (On **Linux** we use your distribution's copy: if the model
   list is empty, `sudo apt install libhamlib4` or `sudo dnf install hamlib`.)
 - **IC-705 over Bluetooth?** 🧪 Unconfirmed. Pairing works and the port appears (labelled
-  *Bluetooth*), but on our test the radio accepted only its audio profiles and refused the serial
-  one, so the port would not open — *"the remote system is not available"*, at any baud rate, and
-  the same from a bare serial open with SDRLoggerPlus not running. If you hit that, it's the radio
-  declining the data connection. Worth trying: remove the pairing on both sides and re-pair
-  **initiating from the radio**, so it registers the PC as a data device rather than a headset.
+  *Bluetooth*), but on our test opening the port failed with *"the remote system is not
+  available"* — at any baud rate, with the radio registered as a data device, USB unplugged, no
+  duplicate COM registrations, and the same result from a bare serial open with SDRLoggerPlus not
+  running. If you hit that, the radio isn't accepting the serial connection and there is nothing
+  to fix on the PC side. Worth trying: remove the pairing on both sides and re-pair **initiating
+  from the radio**.
   **Wi-Fi** uses Icom's RS-BA1 protocol, which we don't speak directly — run
   [wfview](https://wfview.org/) and connect to its `rigctld` server instead.
 - **Two devices on one COM number?** Virtual-port software (VSPE/ELTIMA, com0com) often doesn't
