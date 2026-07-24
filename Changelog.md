@@ -3,6 +3,31 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-24 — v2.9.1 "Altair"
+
+A same-day follow-up to v2.9.0.
+
+### Fixed
+- **A failed Hamlib connect made every later attempt silently do nothing.** After one
+  failed connect, clicking Connect again did nothing — no error, no change — until the
+  app was restarted. Fixed: the service no longer claims a radio it never opened, and a
+  retry actually retries.
+
+### New
+- **Serial-port collision warning.** Windows can hand a paired radio a COM number that
+  virtual-port software (VSPE/ELTIMA, com0com) already holds, and the port then opens the
+  wrong device. The picker now flags any number claimed by more than one device.
+
+### Verified
+- **IC-705 confirmed over USB** — the first bench-verified Popular Radios entry, with a
+  setup hint written from what the radio actually does.
+
+### Corrected
+- **Bluetooth CAT is documented as unconfirmed, not working.** On a controlled test an
+  IC-705 paired and Windows built the port, but the port would not open and the radio did
+  not accept the serial connection — cause unknown, and not on the PC side. USB is the
+  confirmed path. See [Supported Radios](Supported-Radios).
+
 ## 2026-07-24 — v2.9.0 "Altair" 🛰️
 
 Hands-free satellite operating, much friendlier radio setup, and the FlexRadio detection
