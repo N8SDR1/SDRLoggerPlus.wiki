@@ -20,11 +20,12 @@ Callbook lookups need your call. While you're there, add a callbook under
 
 ## 3. Connect a radio (optional)
 
-From the **Rig** panel, pick a connection — see **[Supported Radios](Supported-Radios)**:
+From **Settings → Station**, pick a connection — see **[Supported Radios](Supported-Radios)**:
 
 - **TCI** (Lyra / Thetis / SunSDR) — also lights up the **panadapter** and S-meter. Adding a TCI rig runs a quick connection check first, so a wrong port tells you right away.
-- **Hamlib** — universal CAT for Icom / Yaesu / Kenwood / … via `rigctld`.
+- **Hamlib** — universal CAT for Icom / Yaesu / Kenwood / …, **bundled, nothing to install**. Choose your radio from **Popular Radios** by the name on its front panel and the speed, bits and PTT are filled in — then pick the port, which is labelled with the device behind it. It also tells you the one setting *on the radio* that has to match.
 - **flrig** — bridge to flrig's rig database.
+- **FlexRadio** 🧪 — 6000-series (SmartSDR), auto-discovered on your LAN; connects alongside SmartSDR.
 
 With a radio connected, frequency / band / mode track automatically as you tune.
 

@@ -29,10 +29,64 @@ saving**, so a wrong port tells you immediately instead of leaving a rig that ne
 
 ## Hamlib — universal CAT ✅
 
-**Hamlib** covers just about every modern radio (Icom, Yaesu, Kenwood, Elecraft, FlexRadio,
-and more) over `rigctld`. Pick your model, set the serial/network connection, and
-SDRLoggerPlus tunes and reads the rig. Hamlib is bundled with the desktop builds — no
-separate install. No panadapter (that needs TCI).
+**Hamlib** covers just about every modern radio (Icom, Yaesu, Kenwood, Elecraft, and more).
+**Nothing to install:** SDRLoggerPlus carries its own copy of the Hamlib library and talks
+to it directly — no separate Hamlib download, and no `rigctld` daemon to start. No
+panadapter (that needs TCI).
+
+### Start with "Popular Radios"
+
+**Settings → Station → Hamlib** leads with a shortlist — pick the name printed on your front
+panel and the speed, bits and PTT settings are filled in, leaving only the COM port to
+choose:
+
+> IC-7300 · IC-7610 · IC-9700 · IC-705 · IC-7100 · IC-7851 · FT-710 · FTDX10 · FTDX101 ·
+> FT-991A · FT-891 · FTDX3000 · TS-590SG · TS-890S · TS-990S · TS-480 · K4 · K3 · KX3 · KX2
+
+It also tells you the one setting **on the radio** that has to agree — Icom's CI-V USB baud
+and echo-back, Yaesu's CAT RATE — which is what most "it won't connect" reports turn out to
+be.
+
+> 🧪 Those starting values come from each radio's documentation, not a bench. The app marks
+> them as unconfirmed until an operator verifies them on the actual rig — if one works, or
+> needed a change, please
+> [tell us](https://github.com/N8SDR1/SDRLoggerPlus/issues) so we can mark it verified.
+
+**This shortlist is a shortcut, not a compatibility list.** *Show all models* opens the full
+searchable list, which comes from the Hamlib library itself — a radio missing from the
+shortlist is not unsupported.
+
+### Picking the right COM port
+
+The port list names the device behind each port — *"COM3 — Silicon Labs CP210x USB to UART
+Bridge"* — and sorts real USB hardware above virtual ports. Worth knowing: **many modern Icom
+and Yaesu radios present two ports over a single USB cable**, and the wrong one behaves
+exactly like a dead cable. If the first doesn't answer, try the other.
+
+### Bluetooth and Wi-Fi radios (IC-705 and similar)
+
+**Bluetooth works today.** Pair the radio in Windows first; its CAT link then appears in the
+port list labelled *Bluetooth*, and you pick it exactly as you would a USB port.
+
+**Wi-Fi is different.** Icom's network control uses their own RS-BA1 protocol rather than CAT
+over a serial link, so it isn't something SDRLoggerPlus drives directly. To work over Wi-Fi,
+run **[wfview](https://wfview.org/)** — which does speak that protocol — and point
+SDRLoggerPlus at its `rigctld` server (**Hamlib → NET rigctl**).
+
+### A note on PTT
+
+SDRLoggerPlus only ever **reads** PTT, to show whether you're transmitting — it never keys
+your radio. So there's a single setting under **Advanced**: read it over CAT, or don't.
+There's deliberately no DTR/RTS option; those gain nothing when nothing transmits, and
+they're the lines many interfaces key from.
+
+### Linux
+
+Linux builds use your distribution's Hamlib rather than a bundled copy. If the model list
+comes up empty, install it — `sudo apt install libhamlib4` (Debian/Ubuntu) or
+`sudo dnf install hamlib` (Fedora) — or grab it from
+**[hamlib.github.io](https://hamlib.github.io/)**. (Rotator control is the one feature that
+wants Hamlib's command-line tools installed on every platform.)
 
 ## flrig — rig database bridge ✅
 
@@ -48,10 +102,32 @@ appears in the list, click to connect. SDRLoggerPlus connects to the radio's con
 API **alongside SmartSDR** (or Aether) — the API is multi-client, so you don't have to
 close anything — follows the active slice, and tunes frequency / mode.
 
-> 🧪 **In testing.** Native FlexRadio support is new and has **not yet been verified on
-> hardware**. If you have a Flex 6000, please try it and
-> [open an issue](https://github.com/N8SDR1/SDRLoggerPlus/issues) with what you see —
-> especially whether the radio is discovered, connects, and tunes the right slice.
+> 🧪 **Still in testing.** Early testers confirmed a Flex being discovered, connected, and
+> logging the correct frequency — but also hit a fault where the radio was **only detected on
+> the first run** and never again afterwards. That was a startup race between the radio's
+> announcement and the app's window opening, and it's **fixed in v2.9.0**. What still needs
+> confirming is a Flex surviving a **close-and-reopen** cycle. If you have a 6000-series, please
+> try it and [tell us](https://github.com/N8SDR1/SDRLoggerPlus/issues) whether it's discovered,
+> connects, and tunes the right slice.
+
+## Running alongside WSJT-X / JTDX / MSHV / VarAC
+
+You do **not** need a COM-port splitter, and we'd steer you away from one: a splitter copies
+bytes, but CAT is request-and-response, so two applications polling one radio end up reading
+each other's replies. Two clean ways instead:
+
+1. **Let the digital app own the radio** *(simplest, and best for FT8/FT4)* — give WSJT-X /
+   JTDX / MSHV the CAT port and don't connect a rig in SDRLoggerPlus at all. It follows along
+   over UDP, reading the dial frequency and mode from the decoder, and **double-clicking a
+   decode** asks your decoder to call that station — so *it* does the tuning, on the port it
+   already owns. Nothing shared, nothing to conflict.
+2. **Give the port a single owner** *(when more than one app must command the rig)* — run
+   **flrig** or Hamlib's **`rigctld`** as the one process holding the serial port, then point
+   everything at it over the network: WSJT-X, JTDX, MSHV, VarAC **and** SDRLoggerPlus. Both are
+   already supported here — pick **flrig**, or **Hamlib** with the *NET rigctl* model.
+
+If your radio has **two CAT interfaces** (many do — USB plus a rear serial or LAN port),
+that's a third option: give one to the digital app and the other to SDRLoggerPlus.
 
 ---
 

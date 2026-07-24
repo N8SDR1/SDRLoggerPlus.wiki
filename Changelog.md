@@ -3,6 +3,52 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-24 — v2.9.0 "Altair" 🛰️
+
+Hands-free satellite operating, much friendlier radio setup, and the FlexRadio detection
+fault testers reported is fixed.
+
+### New
+- **S.A.T. Web panel** — your CSN S.A.T. controller's **own web interface docked inside the
+  app**: next passes, pick a satellite to track, TLE + frequency-database updates, rotator and
+  pass log. Real controller, real data.
+- **Follow the controller** — optional auto-activate: arms when AOS falls inside your lead time
+  (90 s default), releases after LOS, and takes the Log Entry into **SAT** mode and back to
+  **General** with it. Manual **Activate** always overrides. Verified on a live AO-07 pass.
+- **Popular Radios** — pick the name on your front panel (IC-7300, IC-705, FT-710, TS-590SG,
+  K4 …) and speed/bits/PTT are filled in, leaving only the port. It also names the setting *on
+  the radio* that has to agree — Icom CI-V baud, Yaesu CAT RATE.
+- **Serial ports say what they are** — *"COM3 — Silicon Labs CP210x USB to UART Bridge"*, real
+  USB above virtual ports, and **Bluetooth** rigs (IC-705 and similar) labelled as such.
+
+### Fixed
+- **FlexRadio wasn't detected after the first run** — a Flex announces itself about a second
+  after startup, usually before the app window has finished connecting, so that announcement
+  went nowhere and the radio was never mentioned again for the session. *(Thanks to Andrew
+  O'Brien for the report and the "worked once, then never again" detail that pinned it down.)*
+- **Digital decodes never showed stations as already worked** — a decode carries a
+  one-character mode code (`~` = FT8) rather than a name, which could never match a logged
+  "FT8".
+- **Settings were rewritten several times a second** when a configured radio was switched off
+  and the Settings window was open.
+- **The S.A.T. Activate button was unreliable until a restart**, and the Log Entry didn't
+  always follow it.
+
+### Changed
+- **PTT is read-only, and now says so** — SDRLoggerPlus never keys your radio; the setting moved
+  to **Advanced** with two choices (read over CAT, or don't). DTR/RTS removed.
+- **Settings → S.A.T. "Controller Tools" removed** — the embedded S.A.T. Web panel shows the
+  same information live.
+- **Help guide** — new **Satellites** section, a guide to running alongside **WSJT-X / JTDX /
+  MSHV / VarAC** without a COM-port splitter, and a plain statement that radio control needs
+  **no separate Hamlib install**.
+
+### Still experimental
+- **FlexRadio 6000** 🧪 — the detection fix explains the mixed tester reports; a close-and-reopen
+  cycle still needs confirming. Inert unless you own a Flex.
+- **Popular Radios** starting values 🧪 — from documentation, not a bench, and marked as such in
+  the app until an operator confirms them.
+
 ## 2026-07-23 — v2.8.1 "Rigel" 📡
 
 The **stable 2.8 release** — three digital-logging fixes, plus the v2.8.0 rig engine

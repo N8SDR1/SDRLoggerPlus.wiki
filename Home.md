@@ -49,9 +49,9 @@ already use.
 | Connection | What it does |
 |---|---|
 | **TCI** — Lyra / Thetis / SunSDR | Tune + read, and drives the **panadapter** + S-meter. The richest link, and what the Lyra Combo rides. |
-| **Hamlib** (Icom / Yaesu / Kenwood / …) | Universal CAT via `rigctld`. Tune + read; no panadapter. |
+| **Hamlib** (Icom / Yaesu / Kenwood / …) | Universal CAT, **bundled — nothing to install**. Pick your radio by the name on its front panel and the settings are filled in. Tune + read; no panadapter. |
 | **flrig** | XML-RPC bridge to flrig's rig database. Tune + read; no panadapter. |
-| **FlexRadio** 🧪 | Native FlexRadio 6000-series (SmartSDR), **auto-discovered** on the LAN — connects alongside SmartSDR. Tune + read. *New, in testing (not yet hardware-verified).* |
+| **FlexRadio** 🧪 | Native FlexRadio 6000-series (SmartSDR), **auto-discovered** on the LAN — connects alongside SmartSDR. Tune + read. *In testing — testers have confirmed discovery, connection and frequency; a first-run-only detection fault is fixed in v2.9.0.* |
 
 More than one can run at once. Full detail on **[Supported Radios](Supported-Radios)**.
 
@@ -94,6 +94,18 @@ The **Grid Tracker** map fills in worked (green), needed (red), and live (cyan) 
 operate. Your DX Call flows straight into the Log Entry, callbook lookup, and map.
 
 **[Full details on Digital Modes →](Digital-Modes)**
+
+## 🛰️ Satellites — hands-free passes
+
+*New in **v2.9.0 "Altair"**.* With a **CSN Technologies S.A.T.** controller, the Log Entry
+auto-fills satellite, band and up/downlink frequency & mode, and writes the ADIF fields LoTW
+needs — following the live Doppler-corrected frequency on screen while **logging the nominal**
+one. The **S.A.T. Web** panel docks your controller's *own* web interface inside the app: next
+passes, pick a satellite to track, TLE and frequency-database updates, rotator and pass log.
+
+Turn on **Follow the controller** and it runs itself: SDRLoggerPlus arms as AOS comes inside
+your lead time, switches the Log Entry to **SAT**, hands rig control to the controller for the
+pass, then releases everything after LOS. Clicking **Activate** yourself always wins.
 
 ## 🏆 Contesting — the contest suite
 

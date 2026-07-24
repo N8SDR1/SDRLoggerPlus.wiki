@@ -8,6 +8,45 @@ Common issues and fixes. If you're stuck, ask on **[Discord](https://discord.gg/
 - Use the **Test** button in the Rig panel's TCI form to verify a host:port before saving, or **Edit** a saved rig to correct the port.
 - Host is usually `localhost` (same PC) or the radio PC's IP.
 
+## A Hamlib radio (Icom / Yaesu / Kenwood) won't connect
+
+- **Start with "Popular Radios."** Pick the name on your front panel and the speed, bits and
+  PTT settings are filled in for you — most failures are one of those being wrong.
+- **Check the setting on the radio.** This is the usual culprit, and nothing in SDRLoggerPlus
+  can detect it: the rig's own CAT speed has to match. Icom — *Menu → Set → Connectors → CI-V*
+  (CI-V USB baud, and CI-V USB Echo Back **off**). Yaesu — *CAT RATE* in the menu.
+- **Try the other COM port.** Many modern Icom and Yaesu radios present **two** ports over one
+  USB cable, and the wrong one behaves exactly like a dead cable. The port list names the device
+  behind each port to help you tell them apart.
+- **Nothing to install.** SDRLoggerPlus bundles Hamlib — you don't need a separate Hamlib
+  download or a `rigctld` daemon. (On **Linux** we use your distribution's copy: if the model
+  list is empty, `sudo apt install libhamlib4` or `sudo dnf install hamlib`.)
+- **IC-705 over Bluetooth?** Pair it in Windows first; it then appears in the port list labelled
+  *Bluetooth* and you pick it like any other port. **Wi-Fi** uses Icom's RS-BA1 protocol, which
+  we don't speak directly — run [wfview](https://wfview.org/) and connect to its `rigctld`
+  server instead.
+
+## A FlexRadio isn't discovered
+
+- **Update to v2.9.0 or later.** Earlier builds had a startup race: the radio announces itself
+  about a second after the backend starts, and if that landed before the app window finished
+  connecting, the radio stayed invisible for the whole session — typically showing as "worked
+  the first time, never again."
+- Check the Flex is powered on and on the **same subnet**; discovery is a LAN broadcast on UDP
+  **4992** and won't cross a router or a blocked firewall rule.
+- You do **not** need to close SmartSDR or Aether — the radio's API is multi-client and
+  SDRLoggerPlus connects alongside them.
+
+## My decoder and SDRLoggerPlus fight over the radio
+
+You don't need a COM-port splitter (and we'd steer you away from one — CAT is
+request-and-response, so two apps polling one radio read each other's replies). Either:
+
+- **Let WSJT-X / JTDX / MSHV own the port** and don't connect a rig in SDRLoggerPlus at all — it
+  follows over UDP, and double-clicking a decode asks *your decoder* to call the station; or
+- **Give the port one owner** — run **flrig** or **`rigctld`**, and point every application at
+  it, SDRLoggerPlus included.
+
 ## The panadapter is blank
 
 - The panadapter is **TCI-only** — it needs a connected **TCI** radio streaming IQ (Lyra / Thetis / SunSDR). Hamlib and flrig don't provide a panadapter.
