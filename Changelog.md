@@ -3,6 +3,24 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-24 — v2.9.2 "Altair"
+
+### New
+- **FFMA award** — track all **488** six-metre grids of the contiguous 48 states,
+  confirmed by LoTW or paper QSL, in **Statistics → FFMA**. A checklist grouped by grid
+  field (confirmed / worked-unconfirmed / needed) with a **Needed** filter.
+- **A layout per log mode** — bind a layout to General / POTA / SAT / Contest in
+  **Settings → Appearance**; switching modes *offers* to load it (never a silent swap).
+- **Up to 10 saved layouts** (was 3).
+- **Release the radio to a hardware sat controller** — opt-in in **Settings → S.A.T.**
+  stops SDRLogger+'s direct CAT polling while the controller has the rig, for a clean
+  shared CI-V bus on older radios (IC-9100). Direct Hamlib only.
+
+### Fixed
+- **FlexRadio didn't reconnect on startup** — connected manually but never returned after
+  a restart. The Flex backend had no startup reconnect and the saved rig type wasn't
+  recorded; both fixed. *(Reported by WK2X.)*
+
 ## 2026-07-24 — v2.9.1 "Altair"
 
 A same-day follow-up to v2.9.0.

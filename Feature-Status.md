@@ -77,6 +77,8 @@ Linux**. The full operator's manual is built into the app under **About → Help
 - ✅ **Follow the controller (auto-activate)** — optional, off by default: SDRLoggerPlus arms itself when AOS falls inside your lead time (90 s default), then releases after LOS, taking the Log Entry into **SAT** mode and back to **General** with it. Manual **Activate** always overrides — switch off mid-pass and it stays off, re-arming for the next pass. Verified on a live AO-07 pass
 - ✅ **Satellite** mode with **CSN S.A.T.** controller integration — auto-fills satellite, band, and up/downlink freq & mode; the S.A.T. panel shows the live pass (az/el, range, altitude, footprint, Doppler up/down, sub-point, signal) in **miles and km**, follows the live Doppler-corrected frequency but **logs the nominal** transponder frequency. **During a pass the controller owns the radio** — SDRLogger+ pauses its own rig control (badge + greyed Band/Mode) and auto-switches the Log Entry to SAT mode, back to General after
 
+- ✅ **FFMA** (Fred Fish Memorial Award) — all 488 six-metre grids of the lower 48, confirmed by LoTW/QSL, as a grouped checklist with a "needed" filter
+
 ## Station weather
 
 - ✅ Severe-weather + high-wind alerts from **NWS**, plus **Ambient Weather** and **Ecowitt** personal stations
