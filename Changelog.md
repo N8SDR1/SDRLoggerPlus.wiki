@@ -19,7 +19,7 @@ This file is bundled with the app and shown in About → Changelog.
 ### Fixed
 - **FlexRadio didn't reconnect on startup** — connected manually but never returned after
   a restart. The Flex backend had no startup reconnect and the saved rig type wasn't
-  recorded; both fixed. *(Reported by WK2X.)*
+  recorded; both fixed.
 
 ## 2026-07-24 — v2.9.1 "Altair"
 
