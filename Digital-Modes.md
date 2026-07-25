@@ -82,6 +82,20 @@ Country outlines, pan and zoom, hover read-out, and a **VUCC progress** count. T
 **Follow Digital Decodes (FDD)** to lock the map to your active decoding session — band
 and filters follow the decode stream so the map always reflects what you're hearing.
 
+### Chart or Map view
+
+A **Chart / Map** toggle at the top of the panel switches how the grids are drawn:
+
+- **Chart** (default) — the high-contrast equirectangular grid chart described above.
+- **Map** — the same worked/confirmed grids painted on a **real slippy basemap** (Dark,
+  OpenStreetMap, Satellite or Terrain), with pan and zoom. Grid designators label the
+  squares as you zoom in, the live-decode colours carry over (and the tooltip names the
+  **callsign** heard in each grid), **Fit-to-worked** zooms to everything you've worked,
+  and **Chase** outlines the *unworked* grids in view so you can hunt them on the map.
+
+Your Chart/Map choice and basemap are remembered between sessions. The same **worked-grid
+overlay** is also available as a toggle on the main **2D Map** panel.
+
 ---
 
 ## 🎯 Live log-entry populate

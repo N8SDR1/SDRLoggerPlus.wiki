@@ -3,6 +3,24 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-25 — v2.9.3 "Altair"
+
+### New
+- **Grid Tracker Map view** — a **Map / Chart** toggle in the Grid Tracker panel. Chart is
+  unchanged and stays default; **Map** paints the same worked/confirmed grids on a real
+  basemap (Dark / OSM / Satellite / Terrain) with pan/zoom. Grid labels at zoom, live
+  decodes with callsigns in the tooltip, **Fit-to-worked**, and a **Chase** overlay of the
+  unworked grids in view. View + basemap are remembered.
+- **Worked-grid overlay on the 2D map** — toggleable, with its own band filter.
+- **"Mark all as already synced to QRZ"** — maintenance action in **Settings → QRZ** that
+  clears pending QSOs to already-synced **without uploading**, curing the imported-log
+  duplicate-upload storm. Import "already in QRZ" checkbox reworded to be clear.
+
+### Fixed
+- **Double-click-to-call worked again for WSJT-X / JTDX.** A v2.9.2 mode-code change also
+  altered the reply, so the decoders silently ignored it. The reply now echoes the
+  decode's fields verbatim. *(Needs "Accept UDP requests" in the decoder.)*
+
 ## 2026-07-24 — v2.9.2 "Altair"
 
 ### New
