@@ -20,7 +20,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 
 - ✅ **TCI** (Lyra / Thetis / SunSDR) with **panadapter** and meters
 - ✅ **Hamlib** universal CAT — **bundled, nothing to install**; **Popular Radios** quick-pick (IC-7300, IC-705, FT-710, TS-590SG, K4 …) fills in speed/bits/PTT and names the setting on the radio that has to match; serial ports show the **device behind each port** (and label **Bluetooth** rigs like the IC-705). Plus the **flrig** bridge
-- 🧪 **Native FlexRadio 6000** (SmartSDR) — auto-discovered on the LAN, connects alongside SmartSDR, follows the active slice (testers have confirmed discovery, connection and frequency; a first-run-only detection fault is fixed in v2.9.0 and a close-and-reopen cycle still needs confirming)
+- ✅ **Native FlexRadio 6000** (SmartSDR) — auto-discovered on the LAN, connects alongside SmartSDR, follows the active slice, tune/mode/PTT/split, and reconnects automatically across restarts. Control-only/LAN-only (no SmartLink remote or panadapter/DAX streaming).
 - ✅ Rig setup in **Settings → Station** (a **pre-add connection check** + **Edit** for saved rigs)
 - ✅ Auto-reconnect + reconnect-last-radio-on-startup
 - ✅ **Status-bar rig switcher** — bottom-right pill: left-click to switch/connect any configured rig, right-click (or "Add / manage radios") to open Station settings

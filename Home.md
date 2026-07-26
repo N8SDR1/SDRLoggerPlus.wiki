@@ -51,7 +51,7 @@ already use.
 | **TCI** — Lyra / Thetis / SunSDR | Tune + read, and drives the **panadapter** + S-meter. The richest link, and what the Lyra Combo rides. |
 | **Hamlib** (Icom / Yaesu / Kenwood / …) | Universal CAT, **bundled — nothing to install**. Pick your radio by the name on its front panel and the settings are filled in. Tune + read; no panadapter. |
 | **flrig** | XML-RPC bridge to flrig's rig database. Tune + read; no panadapter. |
-| **FlexRadio** 🧪 | Native FlexRadio 6000-series (SmartSDR), **auto-discovered** on the LAN — connects alongside SmartSDR. Tune + read. *In testing — testers have confirmed discovery, connection and frequency; a first-run-only detection fault is fixed in v2.9.0.* |
+| **FlexRadio** | Native FlexRadio 6000-series (SmartSDR), **auto-discovered** on the LAN — connects alongside SmartSDR, follows the active slice, and reconnects automatically. Tune / mode / PTT / split (control-only, LAN-only). |
 
 More than one can run at once. Full detail on **[Supported Radios](Supported-Radios)**.
 

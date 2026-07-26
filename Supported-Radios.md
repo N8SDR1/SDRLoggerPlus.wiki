@@ -12,7 +12,7 @@ reads frequency / band / mode live and (where the link supports it) tunes the ra
 | **TCI** | [Lyra](https://github.com/N8SDR1/Lyra-SDR-cpp), Thetis, SunSDR / ExpertSDR3 | ✅ | ✅ | ✅ |
 | **Hamlib** | Icom · Yaesu · Kenwood · Elecraft · … (anything `rigctld` speaks) | ✅ | ✅ | — |
 | **flrig** | Whatever flrig supports (auto-detects data-mode names) | ✅ | ✅ | — |
-| **FlexRadio** 🧪 | FlexRadio 6000-series (SmartSDR), auto-discovered on the LAN | ✅ | ✅ | — |
+| **FlexRadio** | FlexRadio 6000-series (SmartSDR), auto-discovered on the LAN | ✅ | ✅ | — |
 
 ## TCI — the richest link ✅
 
@@ -103,7 +103,7 @@ wants Hamlib's command-line tools installed on every platform.)
 **flrig** connects over XML-RPC to flrig's own rig database and auto-detects data-mode
 names. Tune + read; no panadapter.
 
-## FlexRadio — native SmartSDR 🧪
+## FlexRadio — native SmartSDR
 
 **Native support for FlexRadio 6000-series** radios (SmartSDR). Flex radios are
 **auto-discovered** on your LAN — there's no host or port to enter. Open
@@ -112,13 +112,10 @@ appears in the list, click to connect. SDRLoggerPlus connects to the radio's con
 API **alongside SmartSDR** (or Aether) — the API is multi-client, so you don't have to
 close anything — follows the active slice, and tunes frequency / mode.
 
-> 🧪 **Still in testing.** Early testers confirmed a Flex being discovered, connected, and
-> logging the correct frequency — but also hit a fault where the radio was **only detected on
-> the first run** and never again afterwards. That was a startup race between the radio's
-> announcement and the app's window opening, and it's **fixed in v2.9.0**. What still needs
-> confirming is a Flex surviving a **close-and-reopen** cycle. If you have a 6000-series, please
-> try it and [tell us](https://github.com/N8SDR1/SDRLoggerPlus/issues) whether it's discovered,
-> connects, and tunes the right slice.
+> **Scope:** control over the LAN — tune, mode, PTT and split, following the active slice.
+> **SmartLink** (internet-remote) and **panadapter / DAX audio** streaming aren't included.
+> Testers running Flex 6000-series report it discovering, connecting, tuning, and
+> **reconnecting automatically** across restarts.
 
 ## Running alongside WSJT-X / JTDX / MSHV / VarAC
 
