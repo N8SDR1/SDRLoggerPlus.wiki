@@ -36,6 +36,15 @@ grid, and distance/bearing, and the 2D map / 3D globe focuses the station. Fill 
 notes, and hit **Log QSO**. Your contact drops into **Log History** and counts toward every
 award tracker.
 
+**Super Check Partial + call history.** As you type, a suggestion dropdown offers matching
+calls — **calls you've worked before sort to the top** with a green dot and a *last-worked
+band · date* hint, followed by a master list of active stations. Arrow into the list and
+**Tab/Enter** to pick one (plain **Enter still logs the QSO** if you haven't arrowed in);
+picking a call **prefills name, grid, QTH and county from the last time you worked them** —
+empty fields only, so a rover's new grid/QTH always wins. Keep the master list current with
+**Settings → Station → Callsign Suggestions → Update master list** (downloads the latest
+~50k-call MASTER.SCP from supercheckpartial.com); a built-in seed works until you do.
+
 Pick your **log mode** with the General / **POTA** / **SAT** tabs at the top of Log Entry
 (remembered across sessions).
 
