@@ -6,6 +6,10 @@ A rule-aware contest logger built into SDRLogger+, for the **ARRL and CQ majors*
 separate contest program. Pick a contest and it drives the exchange, dupe checking,
 serials, multipliers, and live scoring for you.
 
+> **\* Single-station today — please read before a multi-op Field Day.** Contest and Field Day logging
+> runs on **one computer with its own local log**. There is **no live shared/networked log across multiple
+> operators yet** — see [Multi-operator networked logging](#multi-operator-networked-logging) below.
+
 ---
 
 ## Contests included
@@ -87,6 +91,27 @@ The [tracking issue](https://github.com/N8SDR1/SDRLoggerPlus/issues/23) for thes
 now closed. Built-in section rosters (ARRL/RAC) drive the Multipliers panel's *worked /
 total* display; the roster is verified against the current ARRL Contest Multipliers List
 and should be re-checked each season, as ARRL revises it.
+
+---
+
+## Multi-operator networked logging
+
+**Current release: single-station only.** SDRLogger+ runs on **one computer with its own local logbook**.
+There is **no live shared or networked log across multiple operators yet** — you cannot point several
+stations at one running log the way N1MM+ or N3FJP networking does.
+
+**Running a multi-op Field Day today:** each operator logs on their **own machine**, and you **merge the
+ADIF exports afterward** (File → Export ADIF on each, then import into one master log). Dupes across
+stations are reconciled at merge time, not live.
+
+**On the roadmap.** Live networked multi-op — several operators sharing one live log over a LAN or the
+internet — is a planned, dedicated arc. When it arrives it will start with a **comfortable range on the
+built-in database (roughly up to ~8 operators)** and a separate **SQL-backed server path for larger
+stations** (the 15–20+ multi-op case). We'll publish the tested operator count with the feature — this
+page will be updated the moment it ships, and this caveat removed only when it's real.
+
+> **Why we're telling you up front:** so you can plan a big Field Day around what works *today* (log
+> separate, merge after) instead of discovering the limit mid-event.
 
 ---
 
