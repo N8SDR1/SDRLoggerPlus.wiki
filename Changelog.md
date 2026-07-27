@@ -3,6 +3,37 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-27 — v2.10.0 "Capella"
+
+Contesting from either side of the pileup, Super Check Partial call history, and a
+club-callsign fix so contest logs never pollute your personal logbook — plus scoring
+corrections for the North-America parties.
+
+### New
+- **Super Check Partial (call history)** — a suggestions dropdown in Log Entry offering
+  matching calls from a bundled master list, **worked-before stations ranked first** with a
+  *last-worked* hint, and **prefill from your last QSO** (name / QTH / county / grid, all
+  editable). One-click **Update master list** from supercheckpartial.com.
+- **Contesting from either side** — for home-area contests (ARRL DX, CQ 160, ARRL 10 m /
+  160 m / RTTY Roundup) a **DX operator** now sends the DX-side exchange (power, CQ zone, or
+  a serial) instead of a state, and captures the right field from the W/VE stations worked.
+  Side chosen from your station country/callsign, with an **Operating as** override.
+- **Per-session operating callsign** — run a contest under a **club / portable / special-event
+  call** and those QSOs log/export under *that* call, never your personal logbook or LoTW/QRZ.
+- **FlexRadio** promoted from experimental to a **supported** radio.
+- **Log History** gains a **Grid** column.
+
+### Fixed
+- **NAQP / NA Sprint scoring** — multiplier over-count fixed (US/Canada were double-counted
+  and non-NA DX wrongly scored a mult; now US states + provinces + NA countries only).
+- **CQ WW 160 scoring** — USA/Canada no longer counted as both a state/province and a DX
+  country.
+- **Contest exchange wiring** — every required sent field is wired + guarded by a test;
+  Field Day / Winter FD **Class** (1E, 2F) is captured and exported again.
+- **ADIF import** — band/mode validated, fabricated defaults flagged, import-issue report
+  shown; edits to imported QSOs persist.
+- **Backend test hang** (CI) from a spot-status cache deadlock.
+
 ## 2026-07-25 — v2.9.3 "Altair"
 
 ### New

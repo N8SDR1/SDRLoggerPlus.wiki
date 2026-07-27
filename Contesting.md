@@ -39,8 +39,14 @@ A one-click **Contest** starter layout (View → Layouts) drops all of these int
 
 - **Per-contest & per-station exchange** — the fields change with the contest and with who
   you're working (state vs serial, section, grid, zone, name, precedence/check, power…).
-- **Operating role** — W/VE vs DX, or in-state vs out-of-state for state QSO parties;
-  overridable per session.
+- **Operating role — either side of the contest.** W/VE vs DX (or in-state vs out-of-state
+  for state QSO parties), detected automatically from your station country/callsign and
+  overridable per session with the **Operating as** toggle. A **DX operator** is asked for and
+  sends the DX-side exchange — power, CQ zone, or a serial — not a state, and captures the
+  correct field from the W/VE stations they work.
+- **Per-session operating callsign** — run a contest under a **club, portable, or
+  special-event call** and those QSOs are logged and exported under *that* call, kept out of
+  your personal logbook and personal LoTW/QRZ uploads.
 - **Live dupe + score** — every QSO is checked against the running log and scored as you go.
 - **Power class** sets the final-score multiplier where the rules use one (Field Day QRP ×5,
   Winter Field Day QRP ×4 / Low ×2, Stew Perry, …); Winter Field Day also has a
@@ -71,6 +77,9 @@ need, including:
   with Stew Perry's own-power multiplier.
 - **North-America exception** — CQ WW / WPX NA↔NA scoring.
 - **Per-mode multipliers** — ARRL 10 m counts a multiplier once per mode (phone and CW).
+- **North-America-party multipliers** — **NAQP** and **NA Sprint** count US states +
+  VE provinces + North-American countries only; a non-NA (European/Asian) contact scores
+  points, not a multiplier (fixed in v2.10.0).
 - **ARRL 160 m** any-DX = 5, **10-10** member points, and **Winter Field Day** (power
   multiplier, one mult per mode per band, and self-declared objective bonuses).
 
