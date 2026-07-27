@@ -13,7 +13,8 @@ Linux**. The full operator's manual is built into the app under **About → Help
 - ✅ **Contest suite** — data-driven contest logging for the ARRL / CQ majors (CQ WW / WPX / 160 / RTTY, ARRL DX / Sweepstakes / 10 m / 160 m / RTTY Roundup / Field Day, **Winter Field Day**, NAQP, NA Sprint …): **Contest Entry** (rule-aware exchange, live dupe + score, serials, quick-edit / delete), standalone **Score** + **Multipliers** panels (with ARRL/RAC **section** worked/total), dupe/mult **Bandmap**, power-class + objective-bonus multipliers, clone-to-customise. **Scoring is exact across the catalog** — band-weighted, distance-based, NA-exception, and per-mode rules all included. **\* Single-station only** — contest/Field Day logging runs on one computer with its own local log; **live multi-operator / networked shared logging is not in this release** (roadmap). For a multi-op Field Day now, each op logs separately and you merge the ADIF afterward — see [Contesting](Contesting#multi-operator-networked-logging)
 - ✅ Full searchable **logbook / history** with filtering
 - ✅ **ADIF import & export**, plus an **ADIF file monitor** that auto-imports new QSOs from other programs (VarAC, MSHV, …) — Browse to the files or paste their paths
-- ✅ **QRZ.com** profile lookups and callsign images
+- ✅ **QRZ.com** profile lookups and callsign images, plus **logbook upload** — with an **opt-in auto-upload after logging** (Settings → QRZ), joining Club Log / HRDLog / eQSL which already upload each QSO live
+- ✅ **Microwave bands** in the log-entry band selector — **13cm / 9cm / 6cm / 3cm** (plus 1.25m / 33cm / 23cm), so **QO-100** and other microwave QSOs can be logged
 - ✅ **cty.dat** (AD1C) fallback for country + approximate coordinates
 - ✅ **ITU out-of-band** warnings; **Hot List** with text-to-speech alerts
 

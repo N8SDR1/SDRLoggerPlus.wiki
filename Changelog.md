@@ -3,6 +3,25 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-27 — v2.10.1 "Capella"
+
+Award/confirmation accuracy, plus QRZ auto-upload and microwave bands.
+
+### New
+- **QRZ auto-upload after logging (opt-in)** — Settings → QRZ, off by default. Club Log /
+  HRDLog / eQSL already did this; QRZ can now too.
+- **Microwave bands** — the log-entry band selector gains **13cm / 9cm / 6cm / 3cm** (plus
+  1.25m / 33cm / 23cm), so **QO-100** and other microwave QSOs can be logged.
+
+### Fixed
+- **FFMA now counts live-logged QSOs** — grids confirmed on a QSO logged in the app (not
+  imported) were invisible to the award. *(thanks @n9bc)*
+- **LoTW submode confirmations no longer dropped** — a submode QSO (MSK144 / FT4 / JS8 …)
+  is reported by LoTW under its ADIF parent (`MFSK`) and never matched; now matched
+  most-specific-first with a guard against confirming a different mode. Your next download
+  may pick up confirmations missing for years. *(thanks @n9bc)*
+- **Bulk delete no longer leaves awards counting deleted QSOs.** *(thanks @n9bc)*
+
 ## 2026-07-27 — v2.10.0 "Capella"
 
 Contesting from either side of the pileup, Super Check Partial call history, and a
