@@ -3,6 +3,40 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-28 — v2.12.0 "Arcturus"
+
+**Correct time everywhere, new Logbook Health tools, an NTP clock sync, and a cleaner Help & Settings.**
+
+### Changed — QSO times are now UTC end-to-end
+The recurring "off by a day" issues are fixed at the root: every QSO is stored, compared, filtered,
+exported and uploaded in **UTC**, with date and time from one instant so they can't drift.
+- **Re-importing an ADIF no longer duplicates evening QSOs** (the dedupe check missed contacts near
+  UTC-midnight; it now matches, so a re-import of the same file skips 100%).
+- ADIF, Cabrillo, QRZ, LoTW, eQSL, Club Log and HRDLog all emit the same UTC date **and** time.
+- A read/logic fix only — **no re-upload is triggered** and your data isn't rewritten.
+
+### New — Logbook Health (Settings → Logbook Health)
+Opt-in, backup-first maintenance for your **local** log; never re-uploads to or deletes from
+QRZ / LoTW / eQSL.
+- **Verify QSO times** — reconstructs times lost to the old bug (from the ADIF `TIME_ON` field);
+  anything uncertain is reported, never guessed.
+- **Find duplicates** — keeps one of each same-station/band/minute set (preferring synced, then most
+  complete); **different-mode** sets (CW vs FT8) are flagged for you to choose, one always kept.
+- **Super Check Partial** (callsign-suggestion master list) moved here.
+
+### New — Sync your PC clock from NTP
+**Right-click the header clock** to see your offset from internet time and, on Windows, **Sync now**
+(asks for admin approval).
+
+### Fixed — Spotting your own QSO
+Clear message when no spot-capable cluster is connected (**SpotHole is receive-only** — add a telnet
+cluster). A per-cluster **Spots** toggle picks which cluster sends your spots.
+
+### Improved — Help & Settings
+- **Help guide search** with a results dropdown; new **Logbook Health** and **Clock & Time Sync**
+  topics; **WAN sharing** guidance (Tailscale / ZeroTier) for multi-op over the internet.
+- **Settings reorganized** into a logical flow, with Logbook Health right after Web Logbooks.
+
 ## 2026-07-27 — v2.11.0 "Deneb"
 
 **Multi-operator networked logging — early testing (beta).**
