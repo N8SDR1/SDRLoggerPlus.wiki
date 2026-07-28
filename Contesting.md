@@ -125,6 +125,22 @@ weak spots: no shared files/permissions (it's an authenticated HTTP API) and rea
   ("⚠ Watch out — N9BC is also on 20m USB") and **operator chat**.
 - **Live ADIF evacuation mirror** to a USB drive (Settings → Backup) — the pull-and-go failover copy.
 
+### Operating over the internet (WAN)
+
+On a single LAN this works out of the box. To share a log **between sites over the internet**, do **not**
+port-forward the host to the open internet — the link is plain HTTP and the device token would be the only
+thing guarding it. Instead, put every station on a **private mesh VPN**:
+
+1. Install **[Tailscale](https://tailscale.com/)** (or **[ZeroTier](https://www.zerotier.com/)**) on the
+   host and every client — free for personal use, a couple of minutes to set up.
+2. On the host, note its VPN address (e.g. Tailscale's `100.x.y.z`).
+3. On each client, use that VPN address in **Settings → Server → Connect to a host**, exactly as you would
+   a LAN address.
+
+This needs **no port-forwarding**, works through home routers/CGNAT, and the traffic is **encrypted**
+end-to-end. If you must expose a public port instead, put it behind an HTTPS tunnel (Cloudflare Tunnel,
+ngrok) — never bare.
+
 ### Scale, honestly
 Comfortable for a **small/medium group on the built-in database (roughly up to ~8 operators)** — enough
 for most Field Day sites. We haven't yet load-tested the ceiling on real hardware; a **SQL-backed server
