@@ -3,6 +3,30 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-27 — v2.11.0 "Deneb"
+
+**Multi-operator networked logging — early testing (beta).**
+
+> ⚠️ **Multi-op is brand new and in an EARLY TESTING phase.** It works and is tested in-code
+> but is **not yet proven at scale on real multi-station hardware** — **don't rely on it for a
+> critical contest yet.** Please report issues on
+> [GitHub](https://github.com/N8SDR1/SDRLoggerPlus/issues) or the Discord. Single-station
+> logging is unchanged. See [Contesting → Multi-operator networked logging](Contesting#multi-operator-networked-logging).
+
+### New — Multi-op networked logging *(early testing / beta)*
+Share **one live log across several stations**. Each computer runs its own app + radio; only
+the log is shared.
+- **Host** a shared log or **connect** to one (host address + per-device token, all secured).
+- **Live** — contacts on any station appear on all, with shared dupe-check + score.
+- **Outage-tough** — a host/Wi-Fi blip never loses a QSO (queued + re-sent); dupe-check keeps
+  working offline from a local cache.
+- **Host-allocated serials** (one atomic sequence — WPX/Sweepstakes), **time sync** (all
+  stations agree with no internet), a **coordination panel** (who's-on-what + RF-collision
+  warnings + operator chat), and a **live ADIF evacuation mirror** to a USB drive.
+
+### Fixed
+- Custom ADIF fields (IOTA/SOTA/contest extras) now round-trip faithfully across the shared log.
+
 ## 2026-07-27 — v2.10.1 "Capella"
 
 Award/confirmation accuracy, plus QRZ auto-upload and microwave bands.

@@ -117,10 +117,10 @@ and a **running score** — with **Contest Entry**, **Score**, **Multipliers** a
 panels, plus a one-click **Contest** starter layout. Built-ins are read-only; clone one to
 customise. Export **Cabrillo** when you're done.
 
-> **\* Single-station today.** Contest and Field Day logging runs on **one computer with its own local
-> log** — there is **no live shared/networked log across multiple operators yet**. For a multi-op Field
-> Day now, each operator logs on their own machine and you **merge the ADIF exports afterward**. Live
-> networked multi-op is **on the roadmap**. See [Contesting](Contesting#multi-operator-networked-logging).
+> 🧪 **Multi-operator networked logging — new in v2.11.0, early testing.** Share one live log across
+> several stations (shared dupe/score, offline-tough, coordination panel, USB failover copy). A **beta
+> feature** — works and tested, but not yet proven at scale, so shake it out on a practice run before a
+> critical contest. See [Contesting → Multi-operator networked logging](Contesting#multi-operator-networked-logging).
 
 **[Full details on Contesting →](Contesting)**
 

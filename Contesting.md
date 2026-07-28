@@ -6,9 +6,10 @@ A rule-aware contest logger built into SDRLogger+, for the **ARRL and CQ majors*
 separate contest program. Pick a contest and it drives the exchange, dupe checking,
 serials, multipliers, and live scoring for you.
 
-> **\* Single-station today — please read before a multi-op Field Day.** Contest and Field Day logging
-> runs on **one computer with its own local log**. There is **no live shared/networked log across multiple
-> operators yet** — see [Multi-operator networked logging](#multi-operator-networked-logging) below.
+> 🧪 **Multi-operator networked logging is new in v2.11.0 — and in early testing.** You can now share one
+> live log across several stations; see [Multi-operator networked logging](#multi-operator-networked-logging)
+> below. It's a **beta feature** — works and tested, but not yet proven at scale, so don't rely on it for a
+> critical contest without a practice run. Single-station logging is unchanged.
 
 ---
 
@@ -96,22 +97,40 @@ and should be re-checked each season, as ARRL revises it.
 
 ## Multi-operator networked logging
 
-**Current release: single-station only.** SDRLogger+ runs on **one computer with its own local logbook**.
-There is **no live shared or networked log across multiple operators yet** — you cannot point several
-stations at one running log the way N1MM+ or N3FJP networking does.
+> 🧪 **Early testing / beta — new in v2.11.0 "Deneb".** This works and is covered by tests, but it has
+> **not yet been proven at scale on real multi-station hardware.** **Don't rely on it for a critical
+> contest yet** — try it on a practice run first, and please report anything that breaks on
+> [GitHub Issues](https://github.com/N8SDR1/SDRLoggerPlus/issues) or the Discord. Single-station logging
+> is completely unaffected.
 
-**Running a multi-op Field Day today:** each operator logs on their **own machine**, and you **merge the
-ADIF exports afterward** (File → Export ADIF on each, then import into one master log). Dupes across
-stations are reconciled at merge time, not live.
+Share **one live log across several stations** — each computer runs its own app and its own radio, and
+they all log into, and dupe-check against, **one shared log**. It's the N1MM/N3FJP model, minus their two
+weak spots: no shared files/permissions (it's an authenticated HTTP API) and real per-device auth.
 
-**On the roadmap.** Live networked multi-op — several operators sharing one live log over a LAN or the
-internet — is a planned, dedicated arc. When it arrives it will start with a **comfortable range on the
-built-in database (roughly up to ~8 operators)** and a separate **SQL-backed server path for larger
-stations** (the 15–20+ multi-op case). We'll publish the tested operator count with the feature — this
-page will be updated the moment it ships, and this caveat removed only when it's real.
+### How to set it up
+1. Pick one machine (a laptop, a spare PC, or a NAS) to be the **host**. In **Settings → Server**, choose
+   **Host this log**, add a device token for each other station, and turn on **Share this log on my
+   network**. It shows the address clients dial (e.g. `http://192.168.1.50:5050`).
+2. On each other station, **Settings → Server → Connect to a host** — paste the host address + that
+   station's token, **Test**, and save. Restart.
+3. Everyone now logs into one shared log, live.
 
-> **Why we're telling you up front:** so you can plan a big Field Day around what works *today* (log
-> separate, merge after) instead of discovering the limit mid-event.
+### What you get
+- **Live shared log + dupe-check + score** across all stations.
+- **Outage-tough** — a host or Wi-Fi blip never loses a QSO (queued + re-sent), and dupe-check keeps
+  working offline from a local cache.
+- **Host-allocated serials** (one atomic sequence — CQ WPX / Sweepstakes; Field Day uses no serial).
+- **Time sync** — the host is the time authority, so all stations agree even with no internet.
+- **Coordination panel** (the *Multi-op* panel) — a who's-on-what board with **RF-collision warnings**
+  ("⚠ Watch out — N9BC is also on 20m USB") and **operator chat**.
+- **Live ADIF evacuation mirror** to a USB drive (Settings → Backup) — the pull-and-go failover copy.
+
+### Scale, honestly
+Comfortable for a **small/medium group on the built-in database (roughly up to ~8 operators)** — enough
+for most Field Day sites. We haven't yet load-tested the ceiling on real hardware; a **SQL-backed server
+path for larger stations (15–20+)** is the next step. Until we publish a tested number, treat larger
+groups as unproven. For a big event you're unsure about, the fallback still works: each op logs locally
+and you merge the ADIF afterward.
 
 ---
 
