@@ -3,6 +3,24 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-28 — v2.13.0 "Vega"
+
+**Quality-of-life features from the issue tracker, plus the first multi-op contest-serial coordination.**
+
+### New
+- **Multi-op contest serials from the host** — when logging to a shared host, serial numbers are drawn
+  from the host's sequence so two operators never log the same number; the on-screen preview reflects
+  the host's count, with a local fallback if the host briefly drops. Matches N1MM / N3FJP multi-op
+  behaviour. (#52)
+- **Sort DXCC by prefix in Statistics** — the DXCC breakdown can sort by primary prefix, shown next to
+  each entity. (#49)
+- **Q65 and MSK144 modes** added to the mode dropdown. (#50)
+- **QRZ profile QSL badges** — the QRZ card shows whether a station accepts LoTW, eQSL and paper QSL at
+  a glance. *(Thanks to Brent, @n9bc.)* (#39)
+- **Log History auto-filter toggle** — a **History On/Off** switch next to the callsign field lets you
+  keep the full history in view instead of auto-filtering to the callsign you're entering; AI and DX
+  Coach are unaffected. (#40)
+
 ## 2026-07-28 — v2.12.0 "Arcturus"
 
 **Correct time everywhere, new Logbook Health tools, an NTP clock sync, and a cleaner Help & Settings.**
