@@ -3,6 +3,37 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-31 — v2.14.0 "Antares"
+
+**Whole-log filtering & export, ARRL-rules grid counting, cluster spot diagnostics, and a country-name cleanup tool.**
+
+### ⚠ Heads-up — grid confirmation counts now default to LoTW + card
+Grid Tracker, the map overlay, and VUCC now count **award-valid confirmations (LoTW + paper card)** by
+default (the ARRL rule) instead of any confirmation. If you also count **eQSL / QRZ**, flip the new
+**All conf** toggle. Nothing in your log changed — only what the grid views count.
+
+### New
+- **Filter the whole log, export what you see** — Log History filters your entire log in the browser
+  (call, name, band, mode, date range), and Export gives you exactly the filtered set across all pages. (#41)
+- **Standardize country names** (Settings → Logbook Health) — imported logs keep the source file's country
+  spelling, so one entity shows up as "USA" / "UNITED STATES OF AMERICA" / "United States". This finds
+  entities logged under more than one name (grouped by DXCC number, so provably the same country) and
+  unifies them. Opt-in, preview first, backup-first, **local-only — never re-uploads to QRZ / LoTW / eQSL**.
+- **See what the cluster says when you spot** — SDRLogger+ reads the node's reply after a spot, so a
+  silently-rejected spot tells you why. Plus a per-cluster **VE7CC extended (CC11)** toggle — turn it off
+  to connect in plain mode like most loggers (no `-0` on your call), which some nodes need to accept spots.
+
+### Improved
+- **ARRL-rules confirmation counting** for grids/VUCC with the LoTW+Card / All-conf toggle. (#46)
+- **Whole-log export/upload no longer truncates** — ADIF export and LoTW selection see every QSO, past
+  100k; already-uploaded QSOs are still skipped so nothing is re-sent. (#56)
+
+### Fixed
+- **Rotator (PSTRotator)** stream resync so the beam stops lagging; rebuilds on more fault types. (#58)
+
+_Thanks to Brent (@n9bc) for the filtering/grid/export/rotator work, and to Tic (YO8RFS) and K3UK for the
+cluster and country-name reports._
+
 ## 2026-07-31 — v2.13.1 "Vega"
 
 **Fixes a lockout when hosting a shared log, and some POTA/multi-op quality-of-life.**
