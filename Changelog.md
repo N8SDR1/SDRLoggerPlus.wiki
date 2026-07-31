@@ -3,6 +3,26 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-07-31 — v2.13.1 "Vega"
+
+**Fixes a lockout when hosting a shared log, and some POTA/multi-op quality-of-life.**
+
+### Fixed
+- **"Share on network" could lock you out of your own app.** Turning on hosting made the app require
+  a token for its *own* desktop connection, leaving you stuck on an endless "Reconnecting…" screen
+  that also blocked Settings. The local machine is now trusted on its own backend (only *other*
+  stations need a token). If you hit this on 2.13.0, updating fixes it. (#57)
+- **Never get trapped by a connection screen.** After a few failed attempts the reconnect overlay now
+  offers **"Continue to app (work offline)"** so you can always reach Settings.
+
+### New
+- **Multi-op panel follows your rig** — the *You're on* band/mode auto-fill from your connected rig
+  (with Follow radio on) and update as you tune, instead of starting blank.
+- **POTA spot fills the worked park (#59)** — clicking a POTA station now carries its park reference
+  into the log. POTA mode gains a **Park (worked)** field that auto-fills and uploads as a real POTA
+  hunt (`SIG_INFO`); the explicit **P2P** field stays and mirrors into it. General mode drops a
+  `POTA US-1234` note into Remarks.
+
 ## 2026-07-28 — v2.13.0 "Vega"
 
 **Quality-of-life features from the issue tracker, plus the first multi-op contest-serial coordination.**
