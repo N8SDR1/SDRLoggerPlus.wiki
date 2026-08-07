@@ -3,6 +3,21 @@
 All notable changes to SDRLoggerPlus v2 are recorded here.
 This file is bundled with the app and shown in About → Changelog.
 
+## 2026-08-01 — v2.14.2 "Antares"
+
+**Three fixes from the field — LoTW CW uploads, dark-theme paging buttons, and spot modes.**
+
+### Fixed
+- **LoTW/QRZ rejected CW contacts logged as CWL/CWU.** SDRLogger+ tracks the CW sideband (CWU/CWL) for
+  rig control, but LoTW/TQSL and the ADIF spec only accept plain **`CW`** — so a CWL contact failed
+  upload validation ("error on line …"). Exports now emit `CW` for the whole CW family across LoTW, QRZ
+  and file export. USB/LSB and other modes unchanged. *(Thanks K3UK.)*
+- **Log History page buttons were invisible on dark themes.** The pager arrows and "page X of Y" text now
+  follow each theme's text colour and read clearly on every dark theme. *(Thanks W1DFC.)*
+- **A spot with no mode could leave the rig on the wrong mode.** Clicking a spot whose feed carries a
+  blank mode now falls back to the band's phone mode (LSB below 10 MHz, USB above) instead of sending an
+  empty mode command. *(Thanks Zuzudaddy.)*
+
 ## 2026-07-31 — v2.14.1 "Antares"
 
 **Hotfix — DX cluster spots now work in comma-decimal locales.**
