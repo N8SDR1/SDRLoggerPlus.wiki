@@ -15,6 +15,7 @@
 - 📻 [Supported Radios](Supported-Radios)
 - ✅ [Feature Status](Feature-Status)
 - 📶 [Digital Modes — FT8 / FT4](Digital-Modes)
+- 📒 [Logbook](Logbook) — history, QRZ Profile, Edit QSO, Club Log
 - 🏆 [Contesting](Contesting)
 - ⭐ [The Lyra Combo Link](Lyra-Combo-Link)
 - ❓ [Troubleshooting](Troubleshooting)

@@ -11,9 +11,11 @@ Linux**. The full operator's manual is built into the app under **About → Help
 - ✅ Quick **Log Entry** with live callsign lookup + QTH / **Grid** auto-fill; General / **POTA** / **SAT** modes
 - ✅ **Super Check Partial + call history** in Log Entry — as you type, suggestions with **worked-before calls ranked first** (green dot + last-worked band/date) then a master list; picking one **prefills name / grid / QTH / county** from your last QSO (empty fields only). One-click **master-list update** from supercheckpartial.com (built-in seed until then)
 - ✅ **Contest suite** — data-driven contest logging for the ARRL / CQ majors (CQ WW / WPX / 160 / RTTY, ARRL DX / Sweepstakes / 10 m / 160 m / RTTY Roundup / Field Day, **Winter Field Day**, NAQP, NA Sprint …): **Contest Entry** (rule-aware exchange, live dupe + score, serials, quick-edit / delete), standalone **Score** + **Multipliers** panels (with ARRL/RAC **section** worked/total), dupe/mult **Bandmap**, power-class + objective-bonus multipliers, clone-to-customise. **Scoring is exact across the catalog** — band-weighted, distance-based, NA-exception, and per-mode rules all included. 🧪 **Multi-operator networked logging — new in v2.11.0, early testing.** Share one live log across several stations (shared dupe/score, offline-tough, host serials + time sync, coordination panel with RF-collision warnings + chat, USB failover mirror). A **beta feature** — works and tested, but not yet proven at scale, so give it a practice run before a critical contest — see [Contesting](Contesting#multi-operator-networked-logging)
-- ✅ Full searchable **logbook / history** with filtering
+- ✅ Full searchable **logbook / history** with filtering. The summary line shows a **LoTW** contact count — individual QSOs with LoTW received (`LOTW_QSL_RCVD = Y`), not a DXCC or state total. See [Logbook](Logbook#log-history)
+- ✅ **History On/Off** next to the Log Entry callsign — stops Log History from auto-filtering to the call you're working. It covers a typed call, a **WSJT-X / JTDX DX Call**, and a **DX cluster spot click**. Log Entry and the QRZ lookup still fill. See [Logbook](Logbook#history-onoff)
+- ✅ **Edit QSO** confirmations — mark **LoTW / eQSL / QRZ / card received**, plus **card sent**, on the flags the log already stores. Card sent is the paper card that was mailed, not a confirmation received. See [Logbook](Logbook#edit-qso)
 - ✅ **ADIF import & export**, plus an **ADIF file monitor** that auto-imports new QSOs from other programs (VarAC, MSHV, …) — Browse to the files or paste their paths
-- ✅ **QRZ.com** profile lookups and callsign images, plus **logbook upload** — with an **opt-in auto-upload after logging** (Settings → QRZ), joining Club Log / HRDLog / eQSL which already upload each QSO live
+- ✅ **QRZ.com** profile lookups and callsign images, plus **logbook upload** — with an **opt-in auto-upload after logging** (Settings → QRZ), joining Club Log / HRDLog / eQSL which already upload each QSO live. The **QRZ Profile** panel has a **callsign box**: a call typed there is looked up and fills Log Entry; a call in Log Entry fills the profile. See [Logbook](Logbook#qrz-profile)
 - ✅ **Microwave bands** in the log-entry band selector — **13cm / 9cm / 6cm / 3cm** (plus 1.25m / 33cm / 23cm), so **QO-100** and other microwave QSOs can be logged
 - ✅ **cty.dat** (AD1C) fallback for country + approximate coordinates
 - ✅ **ITU out-of-band** warnings; **Hot List** with text-to-speech alerts
@@ -58,7 +60,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 
 ## Digital modes — FT8 / FT4
 
-- ✅ **[Digital Decodes](Digital-Modes)** panel — live FT8 / FT4 stream from **WSJT-X / JTDX / MSHV** over UDP, each decode coloured by need (new DXCC / band / zone / grid), with Needed-only + CQ-only filters and **double-click-to-answer** (WSJT-X / JTDX)
+- ✅ **[Digital Decodes](Digital-Modes)** panel — live FT8 / FT4 stream from **WSJT-X / JTDX / MSHV** over UDP, each decode coloured by need (new DXCC / band / zone / grid), with Needed-only + CQ-only filters, a **CQ type** box (POTA, SOTA, DX, 070, …) that also follows **Follow Digital Decodes** on the grid map, and **double-click-to-answer** (WSJT-X / JTDX)
 - ✅ **Digital Decode Alerts** — geo-scoped rules (need × region × band/mode) that sound / speak / pop only for what you're chasing; quick-add presets; shared Voice
 - ✅ **Match Alerts** decode filter — narrow the Digital Decodes list to just the decodes matching your enabled alert rules (region scope finally filters the list, not only the alerts)
 - ✅ **Grid Tracker** map — worked (green) / needed (red) / live (cyan) Maidenhead grids, country outlines, pan-zoom, VUCC progress, **Follow Digital Decodes**
@@ -67,7 +69,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 ## Digital & online services
 
 - ✅ **WSJT-X / JTDX** auto-logging over UDP — **two independent sources** (run two decoders at once)
-- ✅ **LoTW** (via TQSL), **Club Log**, **HRDLog**, **eQSL**, **QRZ Logbook** uploads
+- ✅ **LoTW** (via TQSL), **Club Log**, **HRDLog**, **eQSL**, **QRZ Logbook** uploads. **Club Log → Test Credentials** shows the reason Club Log sent when a login is refused (and explains the application password, callsign, and application key when the reply is only a stock 403 page). The test uses the values in the form. See [Logbook](Logbook#club-log)
 - ✅ **Confirmations ingest** — LoTW / eQSL / QRZ merge into your log with a QSL column (L / E / Q / C), one-click downloads, and background auto-sync
 - ✅ **PSK Reporter** integration
 - ✅ **Runs alongside your decoder without a COM-port splitter** — let WSJT-X / JTDX / MSHV own the radio and SDRLoggerPlus follows over UDP (double-click a decode and *your decoder* calls the station), or give the port a single owner via **flrig** / **rigctld** and point everything at it

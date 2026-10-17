@@ -34,7 +34,15 @@ With a radio connected, frequency / band / mode track automatically as you tune.
 In the **Log Entry** panel, type a callsign — the callbook lookup fills in name, country,
 grid, and distance/bearing, and the 2D map / 3D globe focuses the station. Fill RST, add any
 notes, and hit **Log QSO**. Your contact drops into **Log History** and counts toward every
-award tracker.
+award tracker. The summary line includes a **LoTW** count — individual contacts LoTW has
+confirmed, not a DXCC total.
+
+**History On/Off.** As you type, Log History filters to that call. The same happens for a
+WSJT-X / JTDX DX Call and a cluster-spot click. The switch next to the callsign turns that
+filter off; the lookup still fills. You can also type a call in the **QRZ Profile** panel —
+it looks the station up and fills Log Entry with the same call.
+
+**Edit QSO** (open a row) can mark LoTW, eQSL, QRZ, and card received, plus card sent.
 
 **Super Check Partial + call history.** As you type, a suggestion dropdown offers matching
 calls — **calls you've worked before sort to the top** with a green dot and a *last-worked

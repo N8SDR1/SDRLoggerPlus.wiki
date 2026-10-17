@@ -69,6 +69,17 @@ request-and-response, so two apps polling one radio read each other's replies). 
 ## Callbook lookups aren't filling in
 
 - Add credentials under **Settings → Web Logbooks → QRZ** (or HamQTH) and use the **Test Credentials** button. Without a callbook, SDRLoggerPlus falls back to the bundled **cty.dat** for country + approximate coordinates only.
+- The **QRZ Profile** callsign box and the Log Entry callsign fill each other. A call of at least three characters starts the lookup.
+
+## Club Log Test Credentials was refused
+
+**Settings → Web Logbooks → Club Log → Test Credentials** shows the reason Club Log sent.
+The test uses the email, password, callsign, and application key **currently in the form**
+(you do not have to Save first).
+
+- A real reply (callsign not on the account, login rejected, invalid key) is shown as-is, with the password and key redacted.
+- A stock **403** page, with no reason in the body, means: use an **application password** from Club Log → Settings → App Passwords (not the website sign-in password), a **callsign on that account**, and the **application key** issued for this program.
+- After an authentication failure, uploads stop on their own so Club Log's IP firewall is not tripped. Fix the credentials and run Test Credentials again to re-enable uploads.
 
 ## Windows / macOS won't open the app
 

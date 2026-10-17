@@ -37,6 +37,12 @@ Filter the flood down to what matters:
 
 - **Needed only** — hide anything you've already worked on this band.
 - **CQ only** — show only stations calling CQ (someone you can actually answer).
+- **CQ type** — the words between **CQ** and the callsign. A decode of
+  `CQ POTA W1AW` or `CQ DX` keeps that text (POTA, SOTA, DX, 070, and combinations
+  such as `DX POTA`). The row shows it beside the call (`CQ POTA`, `CQ DX`, …).
+  Type in the **CQ type** box to keep only CQs whose modifier contains that text.
+  A blank box shows every decode; typing `CQ` matches every CQ and hides ordinary
+  exchanges.
 - **Match Alerts** — show only decodes that match your enabled [Digital Decode
   Alert](#-digital-decode-alerts) rules, so a *"needed grids, North America"* rule
   narrows the **list** too, not just the alerts. (Disabled until you have a rule.)
@@ -44,6 +50,10 @@ Filter the flood down to what matters:
 **Double-click a decode** and SDRLoggerPlus tells your decoder to answer that CQ — the
 reply is sent straight back over UDP (WSJT-X / JTDX with *Accept UDP requests* on). Your
 DX Call, the callbook lookup, and the map all update as the QSO comes together.
+
+The **CQ type** filter also applies on the [Grid Tracker](#-grid-tracker) while
+**Follow Digital Decodes** is on, so the map follows the same POTA / DX / 070 slice
+as the list.
 
 ---
 
@@ -80,7 +90,9 @@ progress at a glance, and a live view of who's on the air right now.
 
 Country outlines, pan and zoom, hover read-out, and a **VUCC progress** count. Turn on
 **Follow Digital Decodes (FDD)** to lock the map to your active decoding session — band
-and filters follow the decode stream so the map always reflects what you're hearing.
+and filters follow the decode stream, including **CQ only** and the **CQ type** box,
+so the map always reflects what you're hearing. The status line names the slice
+(`following 20m · CQ · POTA · needed`).
 
 ### Chart or Map view
 

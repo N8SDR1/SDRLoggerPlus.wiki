@@ -88,7 +88,7 @@ a `● Lyra Combo` badge while linked.
 *New in **v2.3.0 "Vega+"**.* Native digital-mode tools that read the live decode stream
 from **WSJT-X / JTDX / MSHV** — no JTAlert or GridTracker alongside. The **Digital Decodes**
 panel colours every decode by what it would give you (new DXCC / band / zone / grid) with
-Needed-only and CQ-only filters, and **double-click answers a CQ**. **Digital Decode Alerts**
+Needed-only, CQ-only, and **CQ type** filters (POTA, SOTA, DX, 070), and **double-click answers a CQ**. **Digital Decode Alerts**
 sound / speak / pop only for geo-scoped award needs (*"needed grids, North America, 20m"*).
 The **Grid Tracker** map fills in worked (green), needed (red), and live (cyan) grids as you
 operate. Your DX Call flows straight into the Log Entry, callbook lookup, and map.
@@ -141,7 +141,8 @@ walkthrough.
 - 💾 **[Installation](Installation)** — Windows / macOS / Linux, step by step.
 - 💻 **[PC Requirements](PC-Requirements)** — CPU / GPU / resolution for the best experience.
 - 📻 **[Supported Radios](Supported-Radios)** — TCI, Hamlib, flrig, FlexRadio.
-- 📶 **[Digital Modes — FT8 / FT4](Digital-Modes)** — decodes, alerts & grid tracking.
+- 📶 **[Digital Modes — FT8 / FT4](Digital-Modes)** — decodes, CQ modifiers, alerts & grid tracking.
+- 📒 **[Logbook](Logbook)** — Log History, the History switch, QRZ Profile, Edit QSO, Club Log.
 - 🏆 **[Contesting](Contesting)** — the rule-aware contest suite.
 - ✅ **[Feature Status](Feature-Status)** — the full feature checklist.
 - 📖 **In-app Help Guide** — the full manual is built into the app: **About → Help**.
