@@ -127,10 +127,10 @@ customise. Export **Cabrillo** when you're done.
 ## AI talk points — free & local options
 
 Focus a callsign and SDRLoggerPlus can generate friendly conversation starters from their QRZ
-profile and your past QSOs. It works with **any OpenAI-compatible provider** via a Base-URL
-field, so you're not locked to a paid key: **Ollama** (runs locally, no key), **Groq** and
-**OpenRouter** (free tiers), plus OpenAI, Anthropic, or a custom endpoint. Configure it under
-**Settings → Chat AI** — and see **About → Help → AI Talk Points** in-app for the Ollama
+profile and your past QSOs. You're not locked to a paid key: **Ollama** (runs locally, no key),
+**Google Gemini**, **Groq** and **OpenRouter** (free tiers), plus OpenAI, Anthropic, or a custom
+endpoint. Pick a provider under **Settings → Chat AI** and choose a model from the list, which
+loads live from the provider. See **About → Help → AI Talk Points** in-app for the Ollama
 walkthrough.
 
 ---

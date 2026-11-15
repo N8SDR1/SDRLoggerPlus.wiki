@@ -63,8 +63,10 @@ request-and-response, so two apps polling one radio read each other's replies). 
 
 ## AI talk points return an error
 
-- The error now shows the **real reason** from the provider. A 400/404 usually means the **model name** is wrong or your key can't access it; a 429 means you're out of quota.
-- Free options that avoid quota headaches: **Ollama** (local, no key) or **Groq** (free key). Set them under **Settings → Chat AI** — see **About → Help → AI Talk Points** for the Ollama setup.
+- The error shows the **real reason** from the provider: a bad key, an unknown model, a used-up quota, or a server that can't be reached.
+- **"Model not found" or a retired model:** open **Settings → Chat AI** and pick a model from the list. The list loads live from the provider. Releases before v2.15.0 had model names built in, and the providers have since retired them.
+- **Ollama:** make sure Ollama is running and you've pulled a model (`ollama pull llama3.2`). Installed models appear in the Model list.
+- Free options that avoid quota headaches: **Ollama** (local, no key), **Google Gemini** (free key) or **Groq** (free key). Set them under **Settings → Chat AI** — see **About → Help → AI Talk Points** for the Ollama setup.
 
 ## Callbook lookups aren't filling in
 

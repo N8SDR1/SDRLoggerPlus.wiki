@@ -44,7 +44,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 - ✅ Spot **filters** — age, capacity, band/mode, Track-Rig, status colours (new DXCC / new band / worked)
 - ✅ Click a spot to tune + prefill the log; push spots to a TCI panadapter as click-to-tune markers
 - ✅ **DXpeditions** panel (NG3K) and the **Hot List** watchlist with hot-spot highlighting + voice
-- ✅ **DX Coach** — ranks live spots by your award needs (DXCC / WAS / zones) with a coarse propagation + gray-line read, band-class filters, and optional voice nudges
+- ✅ **DX Coach** — ranks live spots by your award needs (DXCC / zones / band slots) and by evidence: PSK Reporter / RBN heard *you* near the DX, then a receiver near you heard it, then one on your continent, then a forecast. Nothing hidden by default (optional **Hide unlikely paths**), band-class filters, and optional voice nudges
 
 ## Maps & visualization
 
@@ -56,7 +56,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 
 - ✅ **DXCC, WAS, WAZ, WPX, WAC, 5BWAS, 5BDXCC, VUCC, POTA, IOTA**
 - ✅ Worked vs. confirmed, filterable by band / continent
-- ✅ Propagation panel — HF band conditions as a 24-hour heatmap
+- ✅ Propagation panel — HF band conditions as a 24-hour heatmap, calibrated with live **ionosonde** readings (GIRO via prop.kc2g.com); path MUF at ITU-R P.533 control points
 
 ## Digital modes — FT8 / FT4
 
@@ -91,7 +91,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 ## AI & productivity
 
 - ✅ **AI talk points** — conversation starters from QRZ + QSO history
-- ✅ Bring-your-own provider via a Base-URL field: **Ollama** (local, no key), **Groq**, **OpenRouter**, OpenAI, Anthropic, or Custom
+- ✅ Bring your own provider: **Ollama** (local, no key), **Google Gemini**, **Groq**, **OpenRouter** (free models marked ★), OpenAI, Anthropic, or Custom. The model list loads live from the provider, so it never goes stale
 - ✅ **Contest suite** (see Logging) — rule-aware entry, scoring, multipliers, bandmap
 - ✅ **Status-bar mute** for all spoken announcements
 - ✅ **Rotator** control — `rotctld` and ARCO (GS-232A over TCP)
