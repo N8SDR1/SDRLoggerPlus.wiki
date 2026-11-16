@@ -83,6 +83,12 @@ Linux**. The full operator's manual is built into the app under **About → Help
 
 - ✅ **FFMA** (Fred Fish Memorial Award) — all 488 six-metre grids of the lower 48, confirmed by LoTW/QSL, as a grouped checklist with a "needed" filter
 
+## QRV Board
+
+- ✅ **Opt-in, off by default.** **Settings → QRV Board → Share that I am QRV** (the **QRV** panel has the same switch). The published call is the station callsign from **Settings → Station**.
+- ✅ Heartbeats, QRT, and the roster go to `https://qrvsdr.cc/v1/` with `"app": "Logger"`, plus **band** and **mode**. A heartbeat is sent only while a radio is connected on a band the board accepts. Turning the switch off, disconnecting the radio, changing the callsign, or quitting sends **QRT**. The **QRV** panel lists who is on the board.
+- Presence only. Exact frequency (Hz), TCI spots, operator notes, and QSO / ADIF upload stay on this computer.
+
 ## Station weather
 
 - ✅ Severe-weather + high-wind alerts from **NWS**, plus **Ambient Weather** and **Ecowitt** personal stations

@@ -65,7 +65,8 @@ More than one can run at once. Full detail on **[Supported Radios](Supported-Rad
 ✅ **WSJT-X / JTDX** auto-log (two sources), **LoTW / Club Log / HRDLog / PSK Reporter** ·
 ✅ **Contest suite** — rule-aware ARRL / CQ contest logging with live dupe/score ·
 ✅ **POTA** + **satellite** modes · ✅ **weather alerts** · ✅ **AI talk points** (free /
-local providers) · ✅ the **Lyra Combo Link**.
+local providers) · ✅ **QRV Board** (opt-in presence, off until you turn it on) ·
+✅ the **Lyra Combo Link**.
 
 See the full checklist on **[Feature Status](Feature-Status)**.
 
@@ -123,6 +124,16 @@ customise. Export **Cabrillo** when you're done.
 > critical contest. See [Contesting → Multi-operator networked logging](Contesting#multi-operator-networked-logging).
 
 **[Full details on Contesting →](Contesting)**
+
+## QRV Board — who is on the air
+
+*New in **v2.15.1 "Deneb"**.* Optional, and **off until you turn it on**.
+
+**Settings → QRV Board → Share that I am QRV** publishes the station callsign already stored under **Settings → Station**. While it is on, Logger sends a heartbeat to `https://qrvsdr.cc/v1/` with `"app": "Logger"`, your callsign, band, and mode. The **QRV** panel (**Add Panel → QRV**) has the same switch and lists who else is on the board.
+
+A heartbeat goes out only when a radio is connected and the dial is on a band the board accepts. Turning the switch off, disconnecting the radio, changing the callsign, or quitting sends QRT.
+
+This sends presence only. Exact frequency (Hz), TCI spots, operator notes, and the log (QSO / ADIF) stay on this computer. See **About → Help → QRV Board** in the app.
 
 ## AI talk points — free & local options
 
