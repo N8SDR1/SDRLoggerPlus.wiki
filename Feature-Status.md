@@ -88,6 +88,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 - ✅ **Opt-in, off by default.** **Settings → QRV Board → Share that I am QRV** (the **QRV** panel has the same switch). The published call is the station callsign from **Settings → Station**.
 - ✅ Heartbeats, QRT, and the roster go to `https://qrvsdr.cc/v1/` with `"app": "Logger"`, plus **band** and **mode**. A heartbeat is sent only while a radio is connected on a band the board accepts. Turning the switch off, disconnecting the radio, changing the callsign, or quitting sends **QRT**. The **QRV** panel lists who is on the board.
 - Presence only. Exact frequency (Hz), TCI spots, operator notes, and QSO / ADIF upload stay on this computer.
+- ✅ **Share QSO totals** (*v2.15.2*), a second switch, off by default and separate from presence. Posts a replacement snapshot to `https://qrvsdr.cc/v1/qso.php` with `"app": "Logger"` and the install key from a presence heartbeat: week (ISO, Monday 00:00 UTC), month, and year buckets of voice, CW, and digital. Only QSOs stamped Lyra or STD at save time count. Contest contacts are excluded. Turning the switch off sends one snapshot of zeros. No per-QSO or ADIF upload, and nothing new to upload to Hostinger.
 
 ## Station weather
 
