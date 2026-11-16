@@ -135,7 +135,7 @@ A heartbeat goes out only when a radio is connected and the dial is on a band th
 
 This sends presence only. Exact frequency (Hz), TCI spots, operator notes, and the log (QSO / ADIF) stay on this computer. See **About → Help → QRV Board** in the app.
 
-**Share QSO totals** (*v2.15.2*) is a second switch on that same page, also off until you turn it on, and separate from presence. While it is on, Logger posts a replacement snapshot to `https://qrvsdr.cc/v1/qso.php` with `"app": "Logger"` and the install key from a presence heartbeat. The snapshot is the ISO week (Monday 00:00 UTC), the month, and the year, each split into voice, CW, and digital. As of v2.15.3, a contact logged in SDRLogger+ counts, on any radio. Contest contacts stay out. Contacts already in the log stay out. An ADIF import stays out. Turning the switch off sends one snapshot of zeros. It does not upload individual QSOs or ADIF, and there is nothing new to upload to Hostinger.
+**Share QSO totals** (*v2.15.2*) is a second switch on that same page, also off until you turn it on, and separate from presence. While it is on, Logger posts a replacement snapshot to `https://qrvsdr.cc/v1/qso.php` with `"app": "Logger"` and the install key from a presence heartbeat. The snapshot is the ISO week (Monday 00:00 UTC), the month, and the year, each split into voice, CW, and digital. As of v2.15.4, every non-contest contact already in the log counts, including an ADIF monitor import, ADIF-over-UDP, and a manual ADIF import. A radio stamp is not required. Contest contacts stay out. Turning the switch off sends one snapshot of zeros. It does not upload individual QSOs or ADIF, and there is nothing new to upload to Hostinger.
 
 ## AI talk points — free & local options
 
