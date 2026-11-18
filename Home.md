@@ -57,7 +57,7 @@ More than one can run at once. Full detail on **[Supported Radios](Supported-Rad
 
 ## At a glance — what it does
 
-✅ Dockable **logbook** with live callsign lookup, ADIF import/export + file monitor ·
+✅ Dockable **logbook** with live callsign lookup, a DXCC band and mode glance in Log Entry, ADIF import/export + file monitor ·
 ✅ Real-time **DX cluster** (up to 4), RBN band-openings, SpotHole, Hot List with voice ·
 ✅ Interactive **2D map** and **3D globe** with beam headings · ✅ **Panadapter** + meters
 (TCI) · ✅ Awards for **DXCC, WAS, WAZ, WPX, WAC, 5-band, VUCC, POTA, IOTA** ·
