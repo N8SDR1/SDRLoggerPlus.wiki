@@ -87,6 +87,12 @@ The test uses the email, password, callsign, and application key **currently in 
 
 - The builds aren't code-signed/notarized yet. **Windows:** SmartScreen → **More info → Run anyway**. **macOS:** right-click the app → **Open** → confirm.
 
+## SDRLogger+ uses a lot of memory
+
+- Before **v2.15.7**, lightning ripples on the **3D Globe** or the 2D Map's globe view stayed in memory after they faded. During storms the app could grow by 100 MB or more a minute. Update to v2.15.7 or later.
+- On an older version, restarting SDRLogger+ frees the memory. Turning **Lightning** off on the map stops the growth.
+- In Task Manager, SDRLogger+ shows several processes. The page and graphics processes normally use a few hundred MB each, and the server (`SDRLoggerPlus.Server`) holds your log in memory, so a large log means a larger server process.
+
 ## Weather / lightning alerts
 
 - Configure sources under **Settings → Alerts → Weather** (NWS, Ambient, Ecowitt). The lightning proximity alert reads the freshest strike data; if skies are quiet it will simply report no alert.
