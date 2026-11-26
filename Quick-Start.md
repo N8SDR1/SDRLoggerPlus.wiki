@@ -27,7 +27,7 @@ From **Settings → Station**, pick a connection — see **[Supported Radios](Su
 - **flrig** — bridge to flrig's rig database.
 - **FlexRadio** 🧪 — 6000-series (SmartSDR), auto-discovered on your LAN; connects alongside SmartSDR.
 
-With a radio connected, frequency / band / mode track automatically as you tune.
+With a radio connected, frequency / band / mode track automatically as you tune. While the **Following** badge in Log Entry is on, every contact is logged at the rig's current frequency.
 
 ## 4. Log a QSO
 
