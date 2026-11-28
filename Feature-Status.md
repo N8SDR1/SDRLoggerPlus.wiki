@@ -58,6 +58,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 - ✅ **DXCC, WAS, WAZ, WPX, WAC, 5BWAS, 5BDXCC, VUCC, POTA, IOTA**
 - ✅ Worked vs. confirmed, filterable by band / continent
 - ✅ Propagation panel — HF band conditions as a 24-hour heatmap, calibrated with live **ionosonde** readings (GIRO via prop.kc2g.com); path MUF at ITU-R P.533 control points
+- ✅ Solar panel + header indices — today's **SFI** and **sunspot number** from NOAA's daily reports, live **K-index**; HamQSL (N0NBH) as backup
 
 ## Digital modes — FT8 / FT4
 
