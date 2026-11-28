@@ -60,7 +60,7 @@ request-and-response, so two apps polling one radio read each other's replies). 
 
 - Before **v2.15.8**, logging a contact emptied the Log Entry frequency box, which then showed a grey **14.250** hint. If the rig didn't report a new frequency before the next contact, that contact was saved with no frequency. Update to v2.15.8 or later. While following a rig, Log Entry now logs the rig's current frequency every time.
 - Check that the **Following** badge at the top of Log Entry is on and your radio shows as connected. The frequency box then has a green dot and can't be typed in.
-- Fix earlier contacts with **Edit QSO** in Log History.
+- To find and fix earlier contacts with no frequency, use **Settings → Logbook Health → Find missing frequencies** (v2.15.10). Or turn on the **Freq** column in Log History and filter it for **Blank**, then use **Edit QSO**.
 
 ## The panadapter is blank
 

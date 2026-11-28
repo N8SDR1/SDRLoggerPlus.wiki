@@ -13,6 +13,11 @@ The full manual is also in the app under **About → Help**.
 date, time, call, band, mode, RST, grid, name, and country. Drag a column header to
 reorder it; the layout is remembered.
 
+The **Freq** button next to the Filter button shows an optional **frequency** column
+in MHz, after Band. It's off by default and is remembered with your layout. In the
+column's filter, **Blank** lists contacts saved without a frequency. To fill those in,
+use **Settings → Logbook Health → Find missing frequencies**.
+
 The summary line across the top counts:
 
 | Count | What it is |
