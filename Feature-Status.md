@@ -72,7 +72,7 @@ Linux**. The full operator's manual is built into the app under **About → Help
 ## Digital & online services
 
 - ✅ **WSJT-X / JTDX** auto-logging over UDP — **two independent sources** (run two decoders at once)
-- ✅ **LoTW** (via TQSL), **Club Log**, **HRDLog**, **eQSL**, **QRZ Logbook** uploads. **Club Log → Test Credentials** shows the reason Club Log sent when a login is refused (and explains the application password, callsign, and application key when the reply is only a stock 403 page). The test uses the values in the form. See [Logbook](Logbook#club-log)
+- ✅ **LoTW** (via TQSL), **Club Log**, **HRDLog**, **eQSL**, **QRZ Logbook** uploads. **Club Log** connects with a personal **token** from Club Log → Settings → API (*v2.15.11*); **Test Connection** checks the token and callsign without uploading, and uploads pause if Club Log refuses either. See [Logbook](Logbook#club-log)
 - ✅ **Confirmations ingest** — LoTW / eQSL / QRZ merge into your log with a QSL column (L / E / Q / C), one-click downloads, and background auto-sync
 - ✅ **PSK Reporter** integration
 - ✅ **Runs alongside your decoder without a COM-port splitter** — let WSJT-X / JTDX / MSHV own the radio and SDRLoggerPlus follows over UDP (double-click a decode and *your decoder* calls the station), or give the port a single owner via **flrig** / **rigctld** and point everything at it

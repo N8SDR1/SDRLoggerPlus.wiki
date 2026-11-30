@@ -79,15 +79,20 @@ request-and-response, so two apps polling one radio read each other's replies). 
 - Add credentials under **Settings → Web Logbooks → QRZ** (or HamQTH) and use the **Test Credentials** button. Without a callbook, SDRLoggerPlus falls back to the bundled **cty.dat** for country + approximate coordinates only.
 - The **QRZ Profile** callsign box and the Log Entry callsign fill each other. A call of at least three characters starts the lookup.
 
-## Club Log Test Credentials was refused
+## Club Log Test Connection fails
 
-**Settings → Web Logbooks → Club Log → Test Credentials** shows the reason Club Log sent.
-The test uses the email, password, callsign, and application key **currently in the form**
-(you do not have to Save first).
+As of v2.15.11, Club Log uses a **token** from Club Log → **Settings → API** (see
+[Logbook](Logbook#club-log)). The old email, application password and application key
+are no longer used. **Test Connection** checks the token and callsign currently in the
+form and shows Club Log's reply.
 
-- A real reply (callsign not on the account, login rejected, invalid key) is shown as-is, with the password and key redacted.
-- A stock **403** page, with no reason in the body, means: use an **application password** from Club Log → Settings → App Passwords (not the website sign-in password), a **callsign on that account**, and the **application key** issued for this program.
-- After an authentication failure, uploads stop on their own so Club Log's IP firewall is not tripped. Fix the credentials and run Test Credentials again to re-enable uploads.
+- **HTTP 401**: the token wasn't accepted. Copy it again with Club Log's copy button (no
+  spaces), or revoke it and create a new one. A token unused for six months is deleted.
+- **HTTP 403**: the token is fine, but the callsign isn't on that Club Log account.
+  Correct the callsign, or leave it empty to use your station callsign.
+- **Test mode** tokens check contacts without storing them. Create a normal token.
+- After a refused token or callsign, uploads pause on their own. Save a new token or
+  callsign, or run a passing test, to resume.
 
 ## Windows / macOS won't open the app
 

@@ -155,7 +155,7 @@ walkthrough.
 - 💻 **[PC Requirements](PC-Requirements)** — CPU / GPU / resolution for the best experience.
 - 📻 **[Supported Radios](Supported-Radios)** — TCI, Hamlib, flrig, FlexRadio.
 - 📶 **[Digital Modes — FT8 / FT4](Digital-Modes)** — decodes, CQ modifiers, alerts & grid tracking.
-- 📒 **[Logbook](Logbook)** — Log History, the History switch, QRZ Profile, Edit QSO, Club Log.
+- 📒 **[Logbook](Logbook)** — Log History, the History switch, QRZ Profile, Edit QSO, Club Log token setup.
 - 🏆 **[Contesting](Contesting)** — the rule-aware contest suite.
 - ✅ **[Feature Status](Feature-Status)** — the full feature checklist.
 - 📖 **In-app Help Guide** — the full manual is built into the app: **About → Help**.

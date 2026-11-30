@@ -1,7 +1,7 @@
 # Logbook
 
 Day-to-day logging: **Log History**, the **History** switch, the **QRZ Profile**
-callsign box, **Edit QSO** confirmations, and **Club Log** credential tests.
+callsign box, **Edit QSO** confirmations, and the **Club Log** token.
 
 The full manual is also in the app under **About → Help**.
 
@@ -92,21 +92,31 @@ the QSO; they record what you already know about the confirmation.
 ## Club Log
 
 **Settings → Web Logbooks → Club Log** uploads each new QSO as you log it.
+As of v2.15.11 Club Log connects with a personal **token** instead of your email and
+password.
 
-**Test Credentials** sends the email, password, callsign, and application key
-**currently in the form** — you can test a change before you Save. A successful test
-also re-enables uploads after an authentication failure (uploads stop on their own
-after an HTTP 403 so Club Log's IP firewall is not tripped).
+**Setting it up**
 
-When the login is refused, the message is the reason Club Log sent (password and
-key redacted). If the body is only a stock 403 page, the message instead tells you
-to check three things:
+1. Sign in at [clublog.org](https://clublog.org/) and open **Settings → API**.
+2. Give the token a label such as SDRLogger+, leave **Test mode** unticked, and click
+   **Create token**.
+3. Club Log shows the token **once**. Copy it, paste it into the **Token** box, and
+   press **Save**. Treat it like a password: don't post it or screenshot it. If it is
+   lost or exposed, revoke it on the same page and create another.
+4. Leave **Callsign** empty to use your station callsign. It must be a callsign on
+   that Club Log account.
 
-1. An **application password** from Club Log → Settings → App Passwords — not the
-   website sign-in password.
-2. A **callsign on that account** (leave the callsign box empty to use your station
-   callsign).
-3. The **application key** issued for this program.
+**Test Connection** checks the token and the callsign in the form (you can test before
+you Save) without uploading anything, and shows Club Log's own reply:
+
+- *HTTP 401*: Club Log didn't accept the token. Copy it again exactly, or create a new one.
+- *HTTP 403*: the token works, but the callsign isn't on that Club Log account.
+
+If Club Log refuses the token or the callsign during an upload, uploads **pause**,
+because Club Log blocks addresses that keep sending refused requests. Saving a new token
+or callsign, or a passing test, resumes them. A contact Club Log refuses shows the reason
+on its **C** badge in Log History. Club Log's **Settings → API** page lists the recent
+requests it received from your token, which helps if something goes wrong.
 
 ---
 
