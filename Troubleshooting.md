@@ -79,6 +79,14 @@ request-and-response, so two apps polling one radio read each other's replies). 
 - Add credentials under **Settings → Web Logbooks → QRZ** (or HamQTH) and use the **Test Credentials** button. Without a callbook, SDRLoggerPlus falls back to the bundled **cty.dat** for country + approximate coordinates only.
 - The **QRZ Profile** callsign box and the Log Entry callsign fill each other. A call of at least three characters starts the lookup.
 
+## Push to QRZ wants to send my whole log
+
+Contacts imported from a file that doesn't record a QRZ upload status count as not
+uploaded. If they're already in your QRZ logbook, press **Cancel** when Push to QRZ asks,
+then use **Settings → Web Logbooks → QRZ.com → Mark all as already synced to QRZ**.
+Sending them anyway does no harm (QRZ refuses duplicates, and they're then marked as
+uploaded); it's only slow. See [Logbook](Logbook#push-to-qrz).
+
 ## Club Log Test Connection fails
 
 As of v2.15.11, Club Log uses a **token** from Club Log → **Settings → API** (see

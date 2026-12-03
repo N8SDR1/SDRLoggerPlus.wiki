@@ -89,6 +89,21 @@ the QSO; they record what you already know about the confirmation.
 
 ---
 
+## Push to QRZ
+
+**Push to QRZ** in Log History sends contacts SDRLogger+ hasn't uploaded to your QRZ
+logbook yet, plus ones edited since they were uploaded. When more than 50 are waiting,
+it says how many and asks first.
+
+**Imported logs** (*v2.15.12*): an ADIF import keeps each contact's QRZ upload status from
+the file. Most loggers write it as `QRZCOM_QSO_UPLOAD_STATUS`, and QRZ's own export carries
+its log ID. Contacts the file marks as uploaded aren't sent again. Contacts whose file
+doesn't say count as not uploaded. If they're already on QRZ, either tick **These QSOs are
+already in QRZ** when importing, or use **Settings → Web Logbooks → QRZ.com → Mark all as
+already synced to QRZ** afterwards. ADIF export writes the same fields back.
+
+---
+
 ## Club Log
 
 **Settings → Web Logbooks → Club Log** uploads each new QSO as you log it.
