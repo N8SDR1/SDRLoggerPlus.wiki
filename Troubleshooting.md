@@ -87,6 +87,21 @@ then use **Settings → Web Logbooks → QRZ.com → Mark all as already synced 
 Sending them anyway does no harm (QRZ refuses duplicates, and they're then marked as
 uploaded); it's only slow. See [Logbook](Logbook#push-to-qrz).
 
+## Digital contacts are logged twice
+
+Before v2.15.13, a program that sends contacts over the Decoder Link *and* writes them
+to a log file the ADIF Monitor watches (STD, for example) got each contact logged twice.
+Update to v2.15.13 or later: each contact is then logged once, and you can keep both
+inputs on. Remove doubles already in your log with **Settings → Logbook Health → Find
+duplicates**, which keeps the best copy of each. See
+[Digital Modes](Digital-Modes#setup--decoder-link-udp).
+
+## Old contacts show as not sent to Club Log
+
+SDRLogger+ only records Club Log uploads it made itself. Upload your exported ADIF on
+clublog.org, then use **Settings → Web Logbooks → Club Log → Mark all as already on Club
+Log**. See [Logbook](Logbook#club-log).
+
 ## Club Log Test Connection fails
 
 As of v2.15.11, Club Log uses a **token** from Club Log → **Settings → API** (see

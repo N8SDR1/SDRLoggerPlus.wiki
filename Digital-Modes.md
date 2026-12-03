@@ -24,6 +24,14 @@ auto-logs your FT8 contacts also feeds these panels — set it up once.
 
 You can run **two independent sources** at once (e.g. WSJT-X on one band, JTDX on another).
 
+**Decoder Link and ADIF Monitor together.** Some programs, such as STD, send each
+contact over UDP *and* write it to a log file. You can have the Decoder Link and the
+**ADIF Monitor** watching that file at the same time. As of v2.15.13 every input checks
+your log first, and a contact with the same callsign, band and UTC minute is only logged
+once, whichever input reports it first. Mode isn't compared, because programs spell it
+differently (FT8, MFSK, DATA). Doubles logged before v2.15.13 can be removed with
+**Logbook Health → Find duplicates**.
+
 ---
 
 ## 📶 Digital Decodes panel

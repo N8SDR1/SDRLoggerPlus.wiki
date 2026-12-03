@@ -133,6 +133,22 @@ or callsign, or a passing test, resumes them. A contact Club Log refuses shows t
 on its **C** badge in Log History. Club Log's **Settings → API** page lists the recent
 requests it received from your token, which helps if something goes wrong.
 
+**Older contacts and Mark all as already on Club Log**
+
+SDRLogger+ uploads a contact when you log it, and only knows about uploads it made
+itself. Contacts logged earlier, or while Club Log wasn't set up, show a dash in the Sync
+column. To get them onto Club Log:
+
+1. Export your log to ADIF.
+2. Upload that file on clublog.org. Club Log adds only the contacts it doesn't already
+   have. If it offers to clear your existing Club Log log first, leave that unticked.
+3. In **Settings → Web Logbooks → Club Log**, press **Mark all as already on Club Log**
+   (as of v2.15.13). It shows how many contacts it will mark and asks first. The Sync
+   column then shows **C** as sent for them.
+
+Marking uploads nothing. It only marks your own contacts, not ones logged under a club or
+contest call, and it leaves QRZ upload status alone.
+
 ---
 
 ## See also
